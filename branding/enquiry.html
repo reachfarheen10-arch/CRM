@@ -331,7 +331,7 @@
             utm_medium: params.get('utm_medium') || '',
             utm_campaign: params.get('utm_campaign') || params.get('campaign') || '',
             utm_content: [params.get('utm_content'), params.get('utm_term')].filter(Boolean).join(' / '),
-            ad_click: params.get('gclid') ? 'Google' : params.get('fbclid') ? 'Meta' : params.get('li_fat_id') ? 'LinkedIn' : '',
+            ad_click: (params.get('gclid') || params.get('gbraid') || params.get('wbraid')) ? 'Google' : params.get('li_fat_id') ? 'LinkedIn' : params.get('msclkid') ? 'Microsoft' : params.get('fbclid') ? 'Meta' : '',
             referrer: document.referrer || '',
             landing_page: window.location.href,
             submit_page: window.location.href,
