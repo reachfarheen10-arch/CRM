@@ -1,1 +1,0 @@
-import{gU as e,gd as t}from"./index-CeWG3IpC.js";import{S as r,W as s}from"./SettingsDevelopersWebhookForm-ChMvXpJx.js";import"./index.esm-BcuWov0e.js";import"./zod-DQ3ut05A.js";import"./SettingsDatabaseEventsForm--4ThG_DR.js";const d=()=>{const{webhookId:o}=e();return t.jsx(r,{mode:s.Edit,webhookId:o})};export{d as SettingsDevelopersWebhookDetail};
