@@ -1,1 +1,0 @@
-import{hC as p,gd as e,hD as r}from"./index-DoMae3kP.js";const t=({children:d,isDropDisabled:o})=>{const{ref:n}=p({id:r,disabled:o}),a={innerRef:n,droppableProps:{"data-dnd-group":r},placeholder:null};return e.jsx(e.Fragment,{children:d(a)})};export{t as CommandMenuAddToNavDroppableDndKit};

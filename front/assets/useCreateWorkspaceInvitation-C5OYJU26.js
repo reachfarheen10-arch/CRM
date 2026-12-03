@@ -1,1 +1,0 @@
-import{g1 as e,gf as r,g0 as s,gg as i}from"./index-DoMae3kP.js";const v=()=>{const[n]=e(r),{enqueueErrorSnackBar:t}=s();return{sendInvitation:async o=>await n({variables:o,refetchQueries:[i],onError:a=>{t({apolloError:a})}})}};export{v as u};

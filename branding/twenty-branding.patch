@@ -104,7 +104,7 @@ index 0a4dc099..fdda542a 100644
    const primaryLogoUrl = getImageAbsoluteURI({
      imageUrl: primaryLogo ?? defaultPrimaryLogoUrl,
 diff --git a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx b/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
-index d65c17f9..51e3b667 100644
+index d65c17f9..5c3c78c3 100644
 --- a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
 +++ b/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
 @@ -5,23 +5,6 @@ import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
@@ -131,7 +131,17 @@ index d65c17f9..51e3b667 100644
  const StyledLinksContainer = styled.div`
    align-items: center;
    color: ${themeCssVariables.font.color.tertiary};
-@@ -60,28 +43,9 @@ export const FooterNote = () => {
+@@ -50,65 +33,27 @@ const StyledLinksContainer = styled.div`
+   }
+ `;
+ 
+-const StyledSeparator = styled.span`
+-  color: ${themeCssVariables.font.color.tertiary};
+-`;
+-
+ export const FooterNote = () => {
+   const { isOnAWorkspace } = useIsCurrentLocationOnAWorkspace();
+ 
    const { shouldOfferBypass, shouldUseBypass, enableBypass } =
      useWorkspaceBypass();
  
@@ -159,9 +169,44 @@ index d65c17f9..51e3b667 100644
 -      </StyledCopyContainer>
 -    );
 +    return null;
++  }
++
++  // Only the SSO bypass link is kept; Twenty's legal pages don't apply here.
++  if (!shouldOfferBypass || shouldUseBypass) {
++    return null;
    }
  
    return (
+     <StyledLinksContainer>
+-      {shouldOfferBypass && !shouldUseBypass && (
+-        <>
+-          <button type="button" onClick={enableBypass}>
+-            <Trans>Bypass SSO</Trans>
+-          </button>
+-          <StyledSeparator>•</StyledSeparator>
+-        </>
+-      )}
+-      <a
+-        href="https://twenty.com/legal/privacy"
+-        target="_blank"
+-        rel="noopener noreferrer"
+-      >
+-        <Trans>Privacy Policy</Trans>
+-      </a>
+-      <StyledSeparator>•</StyledSeparator>
+-      <a
+-        href="https://twenty.com/legal/terms"
+-        target="_blank"
+-        rel="noopener noreferrer"
+-      >
+-        <Trans>Terms of Service</Trans>
+-      </a>
++      <button type="button" onClick={enableBypass}>
++        <Trans>Bypass SSO</Trans>
++      </button>
+     </StyledLinksContainer>
+   );
+ };
 diff --git a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts b/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts
 index 7428bf82..852ca14a 100644
 --- a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts

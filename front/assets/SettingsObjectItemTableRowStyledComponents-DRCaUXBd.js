@@ -1,1 +1,0 @@
-import{hV as t,gd as a,gS as e,gP as s}from"./index-DoMae3kP.js";const p="minmax(180px, 1fr) 140px 80px 100px 36px",c=t("div")({name:"StyledStickyFirstCell",class:"s4d6il8",propsAsIs:!1}),n=l=>a.jsx(e,{color:s.font.color.primary,gap:s.spacing[2],...l}),o=l=>a.jsx(e,{align:"center",padding:`0 ${s.spacing[1]} 0 ${s.spacing[2]}`,...l});export{p as S,c as a,n as b,o as c};

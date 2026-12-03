@@ -1,0 +1,1 @@
+import{fV as t,gM as e}from"./index-gPsczmTJ.js";const o=t.createContext({activeDropTargetId:null,setActiveDropTargetId:()=>{},forbiddenDropTargetId:null,setForbiddenDropTargetId:()=>{},addToNavigationFallbackDestination:null}),r=e({key:"openNavigationMenuItemFolderIdsState",defaultValue:[]});export{o as N,r as o};
