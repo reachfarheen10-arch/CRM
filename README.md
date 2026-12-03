@@ -10,7 +10,7 @@ One CRM for the whole group (**ExpertsPro, SignSleek, Stadium 365, KodoWorks**),
 | `Dockerfile` | Takes the official Twenty server image (same version), swaps in `front/`, and rebrands the emails. |
 | `railway.json` | Tells Railway to build with the Dockerfile and to always restart a crashed service. (The app health check is set on the `crm` service in Railway, because the worker shares this file and has no web page.) |
 | `branding/` | The source code changes applied to Twenty, as a patch, plus our logo files. Used when upgrading. |
-| `docs/` | How things are set up, how leads come in ([LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md)) and how to upgrade. |
+| `docs/` | How things are set up, how leads come in ([LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md)), AI ([AI.md](docs/AI.md)) and how to upgrade. |
 | `front/enquiry.html` | The public ExpertsPro enquiry form; submissions become Leads. |
 
 ## How it runs (Railway project "ExpertsPro CRM")
@@ -32,6 +32,7 @@ The CRM lives at **https://crm.expertspro.io** (custom domain on the `crm` servi
 - **Public enquiry form:** https://crm.expertspro.io/enquiry.html (add `?source=instagram` etc., see [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md))
 - **Sales flow:** a lead arrives (status *New*, an owner, and a "New <Brand> lead" task) → work it (Contacted → Qualified) → open the lead and click **Convert lead to deal** (shown only for a single, not-yet-converted lead; if a contact with the same email already exists it is linked as-is and never edited; otherwise a new contact is created) → move the deal through Discovery call → Proposal sent → Negotiation → Won/Lost on the Deals board.
 - **Views:** *My leads* (yours only), *New - to contact*, *Leads board*, one view per brand. New leads are owned by the admin until per-brand owners are set in the two lead-capture workflows.
+- **AI:** every new lead gets an AI-drafted reply as a note (review, edit, send yourself; nothing is sent automatically). Ask AI via **New chat**. See [docs/AI.md](docs/AI.md).
 - **Dashboard:** Dashboards → *Sales overview* (leads by source/status, pipeline by stage, weekly leads).
 - **Add a teammate:** Settings → Members → copy the invite link and send it (or turn on email: [docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)). Sign-in is invite-only: an unknown email is told to ask for an invite. Once everyone has joined, turn the public invite link off.
 - **Workspace logo/name:** Settings → General.
