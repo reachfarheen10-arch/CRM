@@ -69,9 +69,9 @@ Copy `src/lib/crm.server.ts` from the SignSleek Lovable project into that site, 
 
 Open the lead and click **Convert lead to deal**. This:
 
-1. creates the contact, with the role copied into the job title,
-2. creates the deal, carrying over brand, service and source,
-3. creates the company, if the lead has one, and links it to both,
+1. looks for a contact with exactly the lead's email. If one exists it is linked as-is and never edited; otherwise a new contact is created, with the role copied into the job title,
+2. creates the deal, carrying over brand, service, source and owner,
+3. creates the company, if the lead has one, and links it to the deal (and to a newly created contact),
 4. marks the lead *Converted*.
 
-Clicking it twice does nothing the second time.
+The button only shows for a single lead that is not yet converted, and the workflow re-reads the lead and stops if it has already been converted. Two clicks in quick succession from different screens could still both run, so convert once and wait a few seconds. Companies are not de-duplicated yet: if a company already exists under the same name, merge the two from Companies (select both, then Merge).

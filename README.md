@@ -10,6 +10,8 @@ One CRM for the whole group (**ExpertsPro, SignSleek, Stadium 365, KodoWorks**),
 | `Dockerfile` | Takes the official Twenty server image (same version), swaps in `front/`, and rebrands the emails. |
 | `railway.json` | Tells Railway to build with the Dockerfile and to always restart a crashed service. (The app health check is set on the `crm` service in Railway, because the worker shares this file and has no web page.) |
 | `branding/` | The source code changes applied to Twenty, as a patch, plus our logo files. Used when upgrading. |
+| `security/edge.js` | A small guard loaded in front of the app: security headers, rate limits and size caps on public endpoints. |
+| `ops/backup.sh` | The nightly backup job (runs in the `db-backup` service). |
 | `docs/` | How things are set up, how leads come in ([LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md)), AI ([AI.md](docs/AI.md)) and how to upgrade. |
 | `front/enquiry.html` | The public ExpertsPro enquiry form; submissions become Leads. |
 
@@ -36,7 +38,7 @@ The CRM lives at **https://crm.expertspro.io** (custom domain on the `crm` servi
 - **Dashboard:** Dashboards → *Sales overview* (leads by source/status, pipeline by stage, weekly leads).
 - **Add a teammate:** Settings → Members → copy the invite link and send it (or turn on email: [docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)). Sign-in is invite-only: an unknown email is told to ask for an invite. Once everyone has joined, turn the public invite link off.
 - **Workspace logo/name:** Settings → General.
-- **Backups:** the `db-backup` service dumps the database nightly (14 days kept). To restore: download the latest `.sql.gz` from its volume and `gunzip -c file | psql "$DATABASE_URL"` into a fresh database. Railway's own volume backups need the Pro plan; worth turning on when you upgrade.
+- **Backups:** the `db-backup` service dumps the database nightly at 02:00 UTC, checks the file, restores it into a scratch database and compares it with live before keeping it (14 days kept). Script: [ops/backup.sh](ops/backup.sh). Restore steps: [docs/RESTORE.md](docs/RESTORE.md). Keep a copy of the crm service's `ENCRYPTION_KEY` in the company password manager: a restored database needs the same key.
 
 ### Railway deploys
 
@@ -48,4 +50,4 @@ See [docs/UPGRADING.md](docs/UPGRADING.md). Short version: rebuild `front/` from
 
 ## License
 
-Twenty is AGPL-3.0. This is internal use only, which AGPL permits. If ExpertsPro ever offers this CRM to people outside the company over a network, the modified source must be offered to them too.
+Twenty is AGPL-3.0 (see [LICENSE](LICENSE)); this repository is Twenty v2.9.0 plus the changes in `branding/`, and its full source is public here, which meets the AGPL's network-use terms, including for visitors using the public enquiry form. `front/` is generated from that tag plus the patch; do not edit it by hand. Do not enable features marked `@license Enterprise` without a licence.

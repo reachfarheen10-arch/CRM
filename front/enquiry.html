@@ -129,7 +129,7 @@
         <p class="eyebrow" id="eyebrow">Contact ExpertsPro</p>
         <h1 id="headline">Ready to make your enterprise <span>intelligent?</span></h1>
         <p class="lede" id="lede">Tell us about your platforms, data or AI goals. Start a conversation with an ExpertsPro expert about practical next steps.</p>
-        <ul class="points">
+        <ul class="points" id="points">
           <li>A senior expert, not a sales script</li>
           <li>Practical recommendations in the first conversation</li>
           <li>No obligation</li>
@@ -219,11 +219,14 @@
       // Sister brands get their own wording; the ExpertsPro page is the default.
       var COPY = {
         SIGNSLEEK: { headline: 'Sign faster with <span>SignSleek</span>',
-          lede: 'Tell us about your team and how you sign documents today. A SignSleek specialist will reply within 24 hours with pricing for your team.' },
+          lede: 'Tell us about your team and how you sign documents today. A SignSleek specialist will reply within 24 hours.',
+          interests: ['SignSleek e-signature', 'API and integrations', 'Other'] },
         STADIUM_365: { headline: 'Talk to the <span>Stadium 365</span> team',
-          lede: 'Tell us what you need and a Stadium 365 specialist will reply within 24 hours.' },
+          lede: 'Tell us what you need and a Stadium 365 specialist will reply within 24 hours.',
+          interests: ['Product or service enquiry', 'Partnership', 'Pricing', 'Support', 'Other'] },
         KODOWORKS: { headline: 'Talk to the <span>KodoWorks</span> team',
-          lede: 'Tell us what you need and a KodoWorks specialist will reply within 24 hours.' },
+          lede: 'Tell us what you need and a KodoWorks specialist will reply within 24 hours.',
+          interests: ['Product or service enquiry', 'Partnership', 'Pricing', 'Support', 'Other'] },
       };
       if (COPY[brand[0]]) {
         document.title = 'Talk to ' + brand[1];
@@ -234,6 +237,10 @@
         document.getElementById('eyebrow').textContent = 'Contact ' + brand[1];
         document.getElementById('headline').innerHTML = COPY[brand[0]].headline;
         document.getElementById('lede').textContent = COPY[brand[0]].lede;
+        document.getElementById('points').innerHTML = '<li>A real person from our team, not a bot</li><li>A reply within 24 hours</li><li>No obligation</li>';
+        var interest = document.getElementById('interest');
+        interest.innerHTML = '<option value="">Select</option>' + COPY[brand[0]].interests.map(function (o) { return '<option>' + o + '</option>'; }).join('');
+        if (brand[0] === 'SIGNSLEEK') interest.value = 'SignSleek e-signature';
         document.getElementById('successText').textContent = 'A ' + brand[1] + ' specialist will get back to you within 24 hours.';
         document.getElementById('privacyLink').textContent = 'ExpertsPro group privacy policy';
       }
@@ -247,7 +254,7 @@
         var s = explicit || utm;
         if (s.indexOf('linkedin') > -1 || s === 'li' || params.get('li_fat_id')) return 'LINKEDIN';
         if (s.indexOf('instagram') > -1 || s === 'ig') return 'INSTAGRAM';
-        if (s.indexOf('facebook') > -1 || s === 'fb' || s === 'meta' || params.get('fbclid')) return 'FACEBOOK';
+        if (s.indexOf('facebook') > -1 || s === 'fb' || s === 'meta') return 'FACEBOOK';
         if (s.indexOf('whatsapp') > -1 || s === 'wa') return 'WHATSAPP';
         if (s.indexOf('google') > -1 && /cpc|paid|ppc|ads/.test(medium + s)) return 'GOOGLE_ADS';
         if (params.get('gclid')) return 'GOOGLE_ADS';
@@ -256,8 +263,13 @@
         if (/referral|partner/.test(s + medium)) return 'REFERRAL';
         if (/event|conference|webinar/.test(s + medium)) return 'EVENT';
         if (s) return 'OTHER';
-        if (/google\.|bing\.|duckduckgo\.|yahoo\./.test(ref)) return 'SEARCH';
-        if (ref.indexOf('linkedin') > -1) return 'LINKEDIN';
+        // No campaign tag: the referrer decides. Instagram links carry fbclid too, so check Instagram first.
+        if (ref.indexOf('instagram') > -1) return 'INSTAGRAM';
+        if (params.get('fbclid')) return 'FACEBOOK';
+        if (/google\.|bing\.|duckduckgo\.|yahoo\.|ecosia\./.test(ref)) return 'SEARCH';
+        if (/wa\.me|whatsapp/.test(ref)) return 'WHATSAPP';
+        if (/youtube\.|youtu\.be|t\.co\/|\/\/x\.com|twitter\.|chatgpt\.|perplexity\.|reddit\./.test(ref)) return 'REFERRAL';
+        if (ref.indexOf('linkedin') > -1 || ref.indexOf('lnkd.in') > -1) return 'LINKEDIN';
         if (ref.indexOf('instagram') > -1) return 'INSTAGRAM';
         if (ref.indexOf('facebook') > -1) return 'FACEBOOK';
         return ref ? 'WEBSITE' : 'DIRECT';

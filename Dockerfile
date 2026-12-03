@@ -61,4 +61,8 @@ RUN set -e; \
     if [ -n "$BAD" ]; then echo "Twenty branding left in emails: $BAD" >&2; exit 1; fi; \
     echo "email branding check passed"
 
+# 3. Edge guard: security headers, rate limits and size caps on public endpoints.
+COPY --chown=1000 security /app/security
+ENV NODE_OPTIONS="--require /app/security/edge.js"
+
 USER 1000

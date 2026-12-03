@@ -3,7 +3,7 @@
 The branded web app in `front/` and the server image in the `Dockerfile` must be the **same Twenty version**. Upgrade both together.
 
 1. Check the release notes for the new tag at https://github.com/twentyhq/twenty/releases. Look for breaking changes.
-2. **Back up the database first:** Railway → Postgres → Backups → create a backup.
+2. **Back up the database first:** run the `db-backup` service once (see [RESTORE.md](RESTORE.md), "Run a backup now") and check its log ends with `backup-ok … restore-verified`.
 3. Get the new version of Twenty and apply our branding:
 
    ```bash
@@ -25,8 +25,10 @@ The branded web app in `front/` and the server image in the `Dockerfile` must be
    The build needs roughly 12 GB of RAM.
 
 6. Replace `front/` in this repo with `packages/twenty-front/build/`, copy `branding/enquiry.html` back to `front/enquiry.html`, and set `TWENTY_VERSION` in the `Dockerfile` to the new tag. Commit and push.
-7. **Deploy by hand, app first:** pushing does not redeploy on its own. In Railway, open **crm**, then **Deployments**, then **Deploy latest commit**, and wait for it to go green. The app runs the database upgrade on start; look for "Successfully migrated DB!" in its logs.
+7. **Deploy by hand, app first:** pushing does not redeploy on its own. In Railway, open **crm**, then **Deployments**, then **Deploy latest commit**, and wait for it to go green. The app runs the database upgrade on start. Read its start-up logs for errors or warnings from the upgrade commands (the final "Successfully migrated DB!" line is printed even when an upgrade step only warns), then sign in and check the version under Settings.
 8. **Then deploy the worker** the same way. Never leave the worker on an older version than the app.
+
+   **Rolling back:** database upgrades only go forward. To roll back, restore the backup from step 2 (see [RESTORE.md](RESTORE.md)) and redeploy the previous commit to both services.
 9. Sign in and spot-check Leads, Deals, a workflow run (send a test from `/enquiry.html`) and the Sales overview dashboard.
 
 To regenerate the branding patch after changing Twenty source: `git add -N <new files>` first (so new files are included), then `git diff -- . ':(exclude)*.png' ':(exclude)packages/twenty-front/src/locales/*' > branding/twenty-branding.patch`.
