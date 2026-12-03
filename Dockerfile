@@ -39,8 +39,25 @@ RUN set -e; \
         -e 's|Twenty logo|ExpertsPro logo|g' \
         -e 's|Twenty email|ExpertsPro CRM|g' \
         -e "s|Visit Twenty's website|Visit the ExpertsPro website|g" \
+        -e "s|Visit Twenty's GitHub repository|See ExpertsPro services|g" \
+        -e "s|Read Twenty's user guide|Open ExpertsPro CRM|g" \
+        -e "s|Visit Twenty's developer documentation|Contact ExpertsPro|g" \
+        -e 's|If you wish to use Twenty again|If you wish to use ExpertsPro CRM again|g' \
+        -e 's|If you wish to continue using Twenty|If you wish to continue using ExpertsPro CRM|g' \
+        -e 's|San Francisco / Paris|McKinney, Texas · Coimbatore, India|g' \
+        -e 's|https://docs.twenty.com/getting-started/introduction|https://crm.expertspro.io|g' \
+        -e 's|https://docs.twenty.com/|https://expertspro.io/contact|g' \
+        -e 's|https://github.com/twentyhq/twenty|https://expertspro.io/services|g' \
+        -e 's|https://twenty.com/|https://expertspro.io/|g' \
         -e 's|https://twenty.com"|https://expertspro.io"|g' \
         -e 's|https://www.twenty.com"|https://expertspro.io"|g'; \
-    done
+    done; \
+    # Footer link labels live only in the email package; rename them to match the new targets.
+    find /app/packages/twenty-emails/dist -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | \
+      xargs -0 sed -i -e 's|"Github"|"Services"|g' -e 's|"User guide"|"Open CRM"|g' -e 's|"Developers"|"Contact"|g'; \
+    # Fail the build if any Twenty link or footer text survived (a silent sed miss).
+    if grep -rlE --include='*.js' --include='*.mjs' --include='*.cjs' 'github\.com/twentyhq|docs\.twenty\.com|Public Benefit Corporation|https://twenty\.com/' /app/packages/twenty-emails/dist; then \
+      echo "Twenty branding left in emails, see files above" >&2; exit 1; \
+    fi
 
 USER 1000

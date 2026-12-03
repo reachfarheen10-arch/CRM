@@ -24,5 +24,9 @@ The branded web app in `front/` and the server image in the `Dockerfile` must be
 
    The build needs roughly 12 GB of RAM.
 
-6. Replace `front/` in this repo with `packages/twenty-front/build/`, copy `branding/enquiry.html` back to `front/enquiry.html`, set `TWENTY_VERSION` in the `Dockerfile` to the new tag, commit and push. Railway redeploys, and the server runs its database upgrade on start.
-7. Check the deploy logs for "Successfully migrated DB!", then sign in and spot-check Leads, Opportunities and a workflow.
+6. Replace `front/` in this repo with `packages/twenty-front/build/`, copy `branding/enquiry.html` back to `front/enquiry.html`, and set `TWENTY_VERSION` in the `Dockerfile` to the new tag. Commit and push.
+7. **Deploy by hand, app first:** pushing does not redeploy on its own. In Railway, open **crm**, then **Deployments**, then **Deploy latest commit**, and wait for it to go green. The app runs the database upgrade on start; look for "Successfully migrated DB!" in its logs.
+8. **Then deploy the worker** the same way. Never leave the worker on an older version than the app.
+9. Sign in and spot-check Leads, Deals, a workflow run (send a test from `/enquiry.html`) and the Sales overview dashboard.
+
+To regenerate the branding patch after changing Twenty source: `git add -N <new files>` first (so new files are included), then `git diff -- . ':(exclude)*.png' ':(exclude)packages/twenty-front/src/locales/*' > branding/twenty-branding.patch`.

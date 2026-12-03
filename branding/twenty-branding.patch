@@ -80,6 +80,41 @@ index 22651e07..17eb4320 100644
 -  return 'Twenty';
 +  return 'ExpertsPro CRM';
  };
+diff --git a/packages/twenty-front/src/modules/ai/components/AiChatApiKeyNotConfiguredMessage.tsx b/packages/twenty-front/src/modules/ai/components/AiChatApiKeyNotConfiguredMessage.tsx
+index 488db26e..1d7a45d3 100644
+--- a/packages/twenty-front/src/modules/ai/components/AiChatApiKeyNotConfiguredMessage.tsx
++++ b/packages/twenty-front/src/modules/ai/components/AiChatApiKeyNotConfiguredMessage.tsx
+@@ -1,29 +1,12 @@
+ import { AiChatBanner } from '@/ai/components/AiChatBanner';
+-import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
+-import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
+-import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+ import { t } from '@lingui/core/macro';
+-import { DOCUMENTATION_PATHS } from 'twenty-shared/constants';
+-import { IconExternalLink } from 'twenty-ui/display';
+ 
++// ExpertsPro build: no link to Twenty's self-hosting docs; the README explains how to add a key.
+ export const AiChatApiKeyNotConfiguredMessage = () => {
+-  const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
+-
+-  const handleDocsClick = () => {
+-    const docsUrl = getDocumentationUrl({
+-      locale: currentWorkspaceMember?.locale,
+-      path: DOCUMENTATION_PATHS.DEVELOPERS_SELF_HOST_CAPABILITIES_SETUP,
+-    });
+-    window.open(docsUrl, '_blank', 'noopener,noreferrer');
+-  };
+-
+   return (
+     <AiChatBanner
+       message={t`AI not configured. Set OPENAI_API_KEY, ANTHROPIC_API_KEY, or XAI_API_KEY in your environment.`}
+       variant="warning"
+-      buttonTitle={t`View Docs`}
+-      buttonIcon={IconExternalLink}
+-      buttonOnClick={handleDocsClick}
+     />
+   );
+ };
 diff --git a/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx b/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx
 index 9ec5093f..72d7af21 100644
 --- a/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx
@@ -238,10 +273,10 @@ index d65c17f9..5c3c78c3 100644
    );
  };
 diff --git a/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx b/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
-index 640ad9bb..dcc9fb81 100644
+index 640ad9bb..9026aec2 100644
 --- a/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
 +++ b/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
-@@ -1,10 +1,8 @@
+@@ -1,11 +1,8 @@
  import { useLingui } from '@lingui/react/macro';
  import { SettingsPath } from 'twenty-shared/types';
 -import { IconHelpCircle, IconSettings } from 'twenty-ui/display';
@@ -250,10 +285,11 @@ index 640ad9bb..dcc9fb81 100644
  
 -import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 -import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
- import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+-import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
  
  import { NavigationDrawerAnimatedCollapseWrapper } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerAnimatedCollapseWrapper';
-@@ -19,7 +17,6 @@ import { useNavigateSettings } from '~/hooks/useNavigateSettings';
+ import { NavigationDrawerItem } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerItem';
+@@ -19,7 +16,6 @@ import { useNavigateSettings } from '~/hooks/useNavigateSettings';
  export const NavigationDrawerOtherSection = () => {
    const { t } = useLingui();
    const navigateSettings = useNavigateSettings();
@@ -261,7 +297,7 @@ index 640ad9bb..dcc9fb81 100644
  
    const { toggleNavigationSection } = useNavigationSection('Other');
    const isNavigationSectionOpen = useAtomFamilyStateValue(
-@@ -52,13 +49,6 @@ export const NavigationDrawerOtherSection = () => {
+@@ -52,13 +48,6 @@ export const NavigationDrawerOtherSection = () => {
            Icon={IconSettings}
            onClick={handleSettingsClick}
          />
@@ -275,6 +311,384 @@ index 640ad9bb..dcc9fb81 100644
        </AnimatedExpandableContainer>
      </NavigationDrawerSection>
    );
+diff --git a/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx b/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx
+index 791dcd2a..e833f3fa 100644
+--- a/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx
++++ b/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx
+@@ -212,6 +212,8 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
+               '_blank',
+             ),
+           Icon: IconHelpCircle,
++          // ExpertsPro build: Twenty's public docs aren't relevant to our team.
++          isHidden: true,
+         },
+         {
+           label: t`Logout`,
+diff --git a/packages/twenty-front/src/modules/ui/layout/page/components/BrandSignInHero.tsx b/packages/twenty-front/src/modules/ui/layout/page/components/BrandSignInHero.tsx
+new file mode 100644
+index 00000000..85efd4ed
+--- /dev/null
++++ b/packages/twenty-front/src/modules/ui/layout/page/components/BrandSignInHero.tsx
+@@ -0,0 +1,359 @@
++import { styled } from '@linaria/react';
++
++// ExpertsPro sign-in landing: brand story on the left, Twenty's auth modal on the right.
++// The modal is pushed into the right column by the style block below on wide screens.
++const AUTH_LANDING_STYLES = `
++  [data-testid='modal-backdrop'] {
++    background: transparent !important;
++    backdrop-filter: none !important;
++  }
++  [data-testid='modal-backdrop'] > div {
++    border: 1px solid rgba(255, 255, 255, 0.08) !important;
++    border-radius: 16px !important;
++    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45) !important;
++  }
++  @media (min-width: 1024px) {
++    [data-testid='modal-backdrop'] {
++      justify-content: flex-end !important;
++    }
++    [data-testid='modal-backdrop'] > div {
++      margin-right: max(6vw, 56px) !important;
++    }
++  }
++  @media (max-width: 1023px) {
++    [data-testid='modal-backdrop'] {
++      align-items: flex-start !important;
++      justify-content: center !important;
++      overflow-y: auto !important;
++      padding: 236px 0 32px !important;
++    }
++    [data-testid='modal-backdrop'] > div {
++      box-sizing: border-box !important;
++      height: auto !important;
++      margin: 0 auto !important;
++      max-width: 440px !important;
++      min-height: 0 !important;
++      width: calc(100vw - 32px) !important;
++    }
++  }
++  @keyframes ep-drift {
++    from { transform: translate3d(0, 0, 0); }
++    to { transform: translate3d(-48px, -48px, 0); }
++  }
++  @media (prefers-reduced-motion: reduce) {
++    .ep-grid { animation: none !important; }
++  }
++`;
++
++const StyledLanding = styled.div`
++  background-color: #0b1220;
++  display: flex;
++  color: #ffffff;
++  flex: 1;
++  font-family: 'Inter', system-ui, sans-serif;
++  min-height: 100dvh;
++  overflow: hidden;
++  position: relative;
++  width: 100%;
++`;
++
++const StyledGlow = styled.div`
++  background-image:
++    radial-gradient(circle at 18% 20%, rgba(0, 117, 255, 0.42), transparent 42%),
++    radial-gradient(circle at 75% 85%, rgba(34, 199, 214, 0.2), transparent 40%),
++    radial-gradient(circle at 95% 5%, rgba(0, 117, 255, 0.18), transparent 35%);
++  inset: 0;
++  pointer-events: none;
++  position: absolute;
++`;
++
++const StyledGrid = styled.div`
++  animation: ep-drift 40s linear infinite alternate;
++  background-image:
++    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
++    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
++  background-size: 48px 48px;
++  inset: -48px 0 0 -48px;
++  mask-image: radial-gradient(circle at 30% 40%, #000 30%, transparent 80%);
++  pointer-events: none;
++  position: absolute;
++`;
++
++const StyledColumn = styled.div`
++  box-sizing: border-box;
++  display: none;
++  flex-direction: column;
++  gap: 40px;
++  height: 100%;
++  justify-content: space-between;
++  max-width: 640px;
++  padding: 48px 0 40px max(6vw, 56px);
++  position: relative;
++  width: 52%;
++
++  @media (min-width: 1024px) {
++    display: flex;
++  }
++`;
++
++const StyledLogo = styled.img`
++  align-self: flex-start;
++  display: block;
++  height: 44px;
++  width: auto;
++`;
++
++const StyledEyebrow = styled.p`
++  align-items: center;
++  color: #22c7d6;
++  display: flex;
++  font-family: 'JetBrains Mono', ui-monospace, monospace;
++  font-size: 12px;
++  gap: 12px;
++  letter-spacing: 0.2em;
++  margin: 0;
++  text-transform: uppercase;
++
++  &::before {
++    background: #22c7d6;
++    content: '';
++    height: 1px;
++    width: 32px;
++  }
++`;
++
++const StyledHeadline = styled.h1`
++  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
++  font-size: clamp(36px, 3.6vw, 56px);
++  font-weight: 700;
++  letter-spacing: -0.02em;
++  line-height: 1.04;
++  margin: 18px 0 18px;
++  text-wrap: balance;
++
++  span {
++    background: linear-gradient(90deg, #7fc4ff, #22c7d6);
++    background-clip: text;
++    color: transparent;
++    -webkit-background-clip: text;
++  }
++`;
++
++const StyledLede = styled.p`
++  color: #b8c6da;
++  font-size: 17px;
++  line-height: 1.6;
++  margin: 0;
++  max-width: 50ch;
++`;
++
++const StyledBrands = styled.div`
++  display: flex;
++  flex-wrap: wrap;
++  gap: 10px;
++  margin-top: 28px;
++`;
++
++const StyledBrand = styled.span`
++  align-items: center;
++  background: rgba(255, 255, 255, 0.06);
++  border: 1px solid rgba(255, 255, 255, 0.12);
++  border-radius: 999px;
++  color: #e6edf7;
++  display: inline-flex;
++  font-size: 13px;
++  font-weight: 500;
++  gap: 8px;
++  padding: 7px 14px;
++
++  i {
++    border-radius: 50%;
++    display: block;
++    height: 8px;
++    width: 8px;
++  }
++`;
++
++const StyledPoints = styled.ul`
++  display: grid;
++  gap: 14px;
++  list-style: none;
++  margin: 0;
++  padding: 0;
++`;
++
++const StyledPoint = styled.li`
++  align-items: flex-start;
++  display: grid;
++  gap: 14px;
++  grid-template-columns: 36px 1fr;
++
++  b {
++    color: #ffffff;
++    display: block;
++    font-family: 'Space Grotesk', 'Inter', sans-serif;
++    font-size: 15px;
++    font-weight: 600;
++    margin-bottom: 2px;
++  }
++
++  span {
++    color: #9fb3cf;
++    font-size: 13.5px;
++    line-height: 1.5;
++  }
++`;
++
++const StyledPointIcon = styled.div`
++  align-items: center;
++  background: rgba(0, 117, 255, 0.16);
++  border: 1px solid rgba(0, 117, 255, 0.35);
++  border-radius: 10px;
++  color: #7fc4ff;
++  display: flex;
++  height: 36px;
++  justify-content: center;
++  width: 36px;
++
++  svg {
++    height: 18px;
++    width: 18px;
++  }
++`;
++
++const StyledFooter = styled.p`
++  color: #6f829e;
++  font-family: 'JetBrains Mono', ui-monospace, monospace;
++  font-size: 11px;
++  letter-spacing: 0.06em;
++  margin: 0;
++`;
++
++const StyledMobileHeader = styled.div`
++  box-sizing: border-box;
++  display: flex;
++  flex-direction: column;
++  gap: 14px;
++  padding: 40px 24px 0;
++  position: relative;
++  text-align: center;
++  width: 100%;
++
++  @media (min-width: 1024px) {
++    display: none;
++  }
++
++  img {
++    align-self: center;
++    height: 34px;
++    width: auto;
++  }
++
++  h1 {
++    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
++    font-size: 28px;
++    font-weight: 700;
++    letter-spacing: -0.02em;
++    line-height: 1.1;
++    margin: 0;
++  }
++
++  h1 span {
++    background: linear-gradient(90deg, #7fc4ff, #22c7d6);
++    background-clip: text;
++    color: transparent;
++    -webkit-background-clip: text;
++  }
++
++  p {
++    color: #9fb3cf;
++    font-size: 13px;
++    margin: 0;
++  }
++`;
++
++const BRANDS = [
++  { name: 'ExpertsPro', color: '#0075ff' },
++  { name: 'SignSleek', color: '#a78bfa' },
++  { name: 'Stadium 365', color: '#34d399' },
++  { name: 'KodoWorks', color: '#fb923c' },
++];
++
++export const BrandSignInHero = () => (
++  <StyledLanding>
++    <style>{AUTH_LANDING_STYLES}</style>
++    <StyledGlow />
++    <StyledGrid className="ep-grid" />
++    <StyledMobileHeader>
++      <img src="/images/brand/expertspro-logo-white.svg" alt="ExpertsPro" />
++      <h1>
++        Every lead. Every brand. <span>One pipeline.</span>
++      </h1>
++      <p>ExpertsPro · SignSleek · Stadium 365 · KodoWorks</p>
++    </StyledMobileHeader>
++    <StyledColumn>
++      <StyledLogo src="/images/brand/expertspro-logo-white.svg" alt="ExpertsPro" />
++
++      <div>
++        <StyledEyebrow>ExpertsPro Group · Revenue workspace</StyledEyebrow>
++        <StyledHeadline>
++          Every lead. Every brand. <span>One pipeline.</span>
++        </StyledHeadline>
++        <StyledLede>
++          The shared CRM for the ExpertsPro team. Website and social enquiries
++          land here in seconds, tagged by brand and channel, ready to work.
++        </StyledLede>
++        <StyledBrands>
++          {BRANDS.map((brand) => (
++            <StyledBrand key={brand.name}>
++              <i style={{ background: brand.color }} />
++              {brand.name}
++            </StyledBrand>
++          ))}
++        </StyledBrands>
++      </div>
++
++      <StyledPoints>
++        <StyledPoint>
++          <StyledPointIcon>
++            <svg viewBox="0 0 24 24" aria-hidden="true">
++              <path fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
++            </svg>
++          </StyledPointIcon>
++          <div>
++            <b>Speed to lead</b>
++            <span>Every enquiry arrives with a follow-up task already assigned.</span>
++          </div>
++        </StyledPoint>
++        <StyledPoint>
++          <StyledPointIcon>
++            <svg viewBox="0 0 24 24" aria-hidden="true">
++              <path fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18" />
++              <path fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="m7 15 4-4 3 3 6-6" />
++            </svg>
++          </StyledPointIcon>
++          <div>
++            <b>Know what works</b>
++            <span>Source, campaign and first touch on every lead, with live dashboards.</span>
++          </div>
++        </StyledPoint>
++        <StyledPoint>
++          <StyledPointIcon>
++            <svg viewBox="0 0 24 24" aria-hidden="true">
++              <path fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="M5 12h14" />
++              <path fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="m13 6 6 6-6 6" />
++            </svg>
++          </StyledPointIcon>
++          <div>
++            <b>Lead to deal in one click</b>
++            <span>Contact, company and deal created and linked for you.</span>
++          </div>
++        </StyledPoint>
++      </StyledPoints>
++
++      <StyledFooter>
++        Authorised ExpertsPro team members only · crm.expertspro.io
++      </StyledFooter>
++    </StyledColumn>
++  </StyledLanding>
++);
 diff --git a/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx b/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
 index f27e452f..15dc480c 100644
 --- a/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx

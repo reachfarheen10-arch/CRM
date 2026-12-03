@@ -8,7 +8,7 @@ One CRM for the whole group (**ExpertsPro, SignSleek, Stadium 365, KodoWorks**),
 |---|---|
 | `front/` | The ExpertsPro-branded web app, pre-built from Twenty **v2.9.0** with our name, logo, colours and wording. |
 | `Dockerfile` | Takes the official Twenty server image (same version), swaps in `front/`, and rebrands the emails. |
-| `railway.json` | Tells Railway to build with the Dockerfile and how to check the app is healthy. |
+| `railway.json` | Tells Railway to build with the Dockerfile and to always restart a crashed service. (The app health check is set on the `crm` service in Railway, because the worker shares this file and has no web page.) |
 | `branding/` | The source code changes applied to Twenty, as a patch, plus our logo files. Used when upgrading. |
 | `docs/` | How things are set up, how leads come in ([LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md)) and how to upgrade. |
 | `front/enquiry.html` | The public ExpertsPro enquiry form; submissions become Leads. |
