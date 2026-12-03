@@ -50,7 +50,13 @@ RUN set -e; \
         -e 's|https://github.com/twentyhq/twenty|https://expertspro.io/services|g' \
         -e 's|https://twenty.com/|https://expertspro.io/|g' \
         -e 's|https://twenty.com"|https://expertspro.io"|g' \
-        -e 's|https://www.twenty.com"|https://expertspro.io"|g'; \
+        -e 's|https://www.twenty.com"|https://expertspro.io"|g' \
+        -e 's|integrated into Twenty, a CRM (similar to Salesforce)|integrated into ExpertsPro CRM, the ExpertsPro group CRM|g' \
+        -e 's|workflow automation in Twenty CRM|workflow automation in ExpertsPro CRM|g' \
+        -e 's|for ALL Twenty CRM data operations|for ALL CRM data operations|g' \
+        -e "s|not for Twenty's own data|not for the CRM's own data|g" \
+        -e 's|## Twenty primitives the AI|## CRM primitives the AI|g' \
+        -e 's|Twenty has no separate|The CRM has no separate|g'; \
     done; \
     # Footer link labels live only in the email package; rename them to match the new targets.
     find /app/packages/twenty-emails/dist -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | \
@@ -59,7 +65,11 @@ RUN set -e; \
     BAD="$(find /app/packages/twenty-emails/dist -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) \
       -exec grep -lE 'github\.com/twentyhq|docs\.twenty\.com|Public Benefit Corporation|https://twenty\.com/' {} + || true)"; \
     if [ -n "$BAD" ]; then echo "Twenty branding left in emails: $BAD" >&2; exit 1; fi; \
-    echo "email branding check passed"
+    echo "email branding check passed"; \
+    AI="$(find /app/packages/twenty-server/dist -path /app/packages/twenty-server/dist/front -prune -o -type f -name '*.js' -print \
+      | xargs grep -lE 'integrated into Twenty|automation in Twenty CRM' || true)"; \
+    if [ -n "$AI" ]; then echo "Twenty branding left in AI prompts: $AI" >&2; exit 1; fi; \
+    echo "AI prompt branding check passed"
 
 # 3. Edge guard: security headers, rate limits and size caps on public endpoints.
 COPY --chown=1000 security /app/security

@@ -155,7 +155,7 @@
             </div>
             <div>
               <label for="phone">Phone / WhatsApp <span class="opt">(optional)</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" />
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="+91 98765 43210" />
             </div>
             <div>
               <label for="role">Role<span class="req">*</span></label>
@@ -303,6 +303,7 @@
         }
         if (!value('name')) return fail('name', 'Please enter your name.');
         if (!/^[^\s@]+@(?!-)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(value('email')) || /\.\./.test(value('email'))) return fail('email', 'Please enter a valid email address.');
+        if (/[A-Za-z]/.test(value('phone'))) return fail('phone', 'Please enter digits only, with your country code, e.g. +91 98765 43210.');
         var phone = value('phone').replace(/[^\d+]/g, '');
         if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) return fail('phone', 'Please include your country code, e.g. +91 98765 43210, or leave phone empty.');
         if (!value('company')) return fail('company', 'Please enter your company.');
@@ -316,8 +317,11 @@
         submitButton.disabled = true;
         submitButton.textContent = 'Sending…';
 
+        var controller = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
         fetch(WEBHOOK_URL, {
           method: 'POST',
+          signal: controller ? controller.signal : undefined,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             brand: chosenBrand[0], brand_name: chosenBrand[1], source: detectSource(),
@@ -335,11 +339,14 @@
           }),
         })
           .then(function (response) {
+            clearTimeout(timer);
             if (!response.ok) throw new Error('HTTP ' + response.status);
+            document.getElementById('successText').textContent = (chosenBrand[0] === 'EXPERTSPRO' ? 'An ' : 'A ') + chosenBrand[1] + ' specialist will get back to you within 24 hours.';
             document.getElementById('formWrap').style.display = 'none';
             document.getElementById('success').style.display = 'block';
           })
           .catch(function () {
+            clearTimeout(timer);
             submitButton.disabled = false;
             submitButton.textContent = 'Send enquiry';
             fail(null, 'Something went wrong. Please try again, or email contact@expertspro.io.');
