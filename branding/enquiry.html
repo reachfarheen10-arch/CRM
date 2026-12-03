@@ -3,189 +3,248 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Talk to ExpertsPro</title>
-    <meta name="description" content="Tell us about your goals and the ExpertsPro team will get back to you within one business day." />
-    <meta property="og:title" content="Talk to ExpertsPro" />
-    <meta property="og:description" content="Tell us about your goals and we'll get back to you within one business day." />
+    <title>Talk to an expert | ExpertsPro</title>
+    <meta name="description" content="Tell us about your platforms, data or AI goals. A senior ExpertsPro expert will get back to you within 24 hours." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Talk to an ExpertsPro expert" />
+    <meta property="og:description" content="Tell us about your platforms, data or AI goals. We reply within 24 hours." />
     <meta property="og:image" content="/images/brand/expertspro-logo.png" />
     <link rel="icon" href="/images/icons/android/android-launchericon-48-48.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
     <style>
       :root {
-        --blue: #0075ff;
-        --blue-dark: #0060d1;
         --navy: #0b1220;
-        --text: #111827;
-        --muted: #475569;
-        --border: #dce3ec;
-        --surface: #f4f7fb;
-        --white: #ffffff;
-        --error: #d92d20;
+        --card: #0f1829;
+        --input: #0b1322;
+        --border: #1e2a40;
+        --text: #f4f7fb;
+        --muted: #9aa8bd;
+        --blue: #0075ff;
+        --blue-hover: #1a84ff;
+        --cyan: #22c7d6;
+        --error: #ff6b6b;
       }
       * { box-sizing: border-box; }
+      html, body { margin: 0; }
       body {
-        margin: 0;
         font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-        background: var(--surface);
         color: var(--text);
+        background-color: var(--navy);
+        background-image:
+          radial-gradient(circle at 15% 10%, rgba(0, 117, 255, 0.28), transparent 45%),
+          radial-gradient(circle at 90% 90%, rgba(34, 199, 214, 0.14), transparent 40%),
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: auto, auto, 48px 48px, 48px 48px;
         min-height: 100vh;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 32px 16px 48px;
       }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 16px 56px;
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 48px;
+        align-items: start;
+      }
+      header { grid-column: 1 / -1; }
+      header img { height: 40px; display: block; filter: brightness(0) invert(1); }
+      .eyebrow {
+        display: flex; align-items: center; gap: 12px;
+        color: var(--cyan); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0;
+      }
+      .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--cyan); }
+      h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; margin: 18px 0 18px; letter-spacing: -0.02em; }
+      h1 span {
+        background: linear-gradient(90deg, #7fc4ff, var(--cyan));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .lede { color: var(--muted); font-size: 18px; line-height: 1.6; margin: 0 0 24px; }
+      ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+      ul.points li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+      ul.points li::before { content: '✓'; color: var(--cyan); font-weight: 700; }
       .card {
-        width: 100%;
-        max-width: 560px;
-        background: var(--white);
+        background: rgba(15, 24, 41, 0.92);
         border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: 0 10px 30px rgba(11, 18, 32, 0.06);
-        overflow: hidden;
+        border-radius: 14px;
+        padding: 32px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
       }
-      .header {
-        background: var(--navy);
-        color: var(--white);
-        padding: 28px 32px;
-      }
-      .header img { height: 36px; display: block; margin-bottom: 18px; }
-      .header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
-      .header p { margin: 0; color: #c9d4e3; font-size: 15px; line-height: 1.5; }
-      form { padding: 28px 32px 32px; display: grid; gap: 16px; }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-      label .optional { color: var(--muted); font-weight: 400; }
+      .card h2 { margin: 0 0 6px; font-size: 24px; }
+      .card .sub { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 22px; }
+      form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .full { grid-column: 1 / -1; }
+      label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+      label .req { color: var(--error); margin-left: 2px; }
+      label .opt { color: var(--muted); font-weight: 400; }
       input, select, textarea {
-        width: 100%;
-        font: inherit;
-        font-size: 15px;
-        color: var(--text);
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 11px 12px;
-        transition: border-color 0.15s, box-shadow 0.15s;
+        width: 100%; font: inherit; font-size: 15px; color: var(--text);
+        background: var(--input); border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px;
       }
+      select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
       textarea { min-height: 110px; resize: vertical; }
-      input:focus, select:focus, textarea:focus {
-        outline: none;
-        border-color: var(--blue);
-        box-shadow: 0 0 0 3px rgba(0, 117, 255, 0.15);
-      }
+      input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 117, 255, 0.25); }
+      [aria-invalid='true'] { border-color: var(--error); }
+      .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); line-height: 1.5; }
+      .consent input { width: auto; margin-top: 3px; accent-color: var(--blue); }
+      .consent a { color: #7fc4ff; }
       .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
       button {
-        font: inherit;
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--white);
-        background: var(--blue);
-        border: 0;
-        border-radius: 10px;
-        padding: 13px 18px;
-        cursor: pointer;
-        transition: background 0.15s;
+        font: inherit; font-size: 16px; font-weight: 600; color: #fff; background: var(--blue);
+        border: 0; border-radius: 8px; padding: 13px 18px; cursor: pointer;
       }
-      button:hover { background: var(--blue-dark); }
+      button:hover { background: var(--blue-hover); }
       button:disabled { opacity: 0.6; cursor: wait; }
-      .note { font-size: 13px; color: var(--muted); margin: 0; text-align: center; }
       .error { color: var(--error); font-size: 14px; margin: 0; display: none; }
-      .success { padding: 40px 32px 44px; text-align: center; display: none; }
+      .success { display: none; text-align: center; padding: 24px 0 8px; }
       .success .tick {
-        width: 56px; height: 56px; border-radius: 50%;
-        background: rgba(0, 117, 255, 0.1); color: var(--blue);
-        display: inline-flex; align-items: center; justify-content: center;
-        font-size: 28px; margin-bottom: 14px;
+        width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 14px;
+        display: flex; align-items: center; justify-content: center; font-size: 26px;
+        background: rgba(34, 199, 214, 0.12); color: var(--cyan);
       }
-      .success h2 { margin: 0 0 8px; font-size: 22px; }
-      .success p { margin: 0; color: var(--muted); line-height: 1.5; }
+      .success h2 { margin: 0 0 8px; }
+      .success p { color: var(--muted); margin: 0; line-height: 1.6; }
+      @media (max-width: 860px) {
+        .wrap { grid-template-columns: 1fr; gap: 28px; }
+        .lede { font-size: 16px; }
+      }
       @media (max-width: 520px) {
-        .row { grid-template-columns: 1fr; }
-        .header, form { padding-left: 20px; padding-right: 20px; }
+        form { grid-template-columns: 1fr; }
+        .card { padding: 22px 18px; }
       }
     </style>
   </head>
   <body>
-    <main class="card">
-      <div class="header">
-        <img src="/images/brand/expertspro-logo.svg" alt="ExpertsPro" style="filter: brightness(0) invert(1)" />
-        <h1>Let's grow your business</h1>
-        <p>Tell us what you need. Our team replies within one business day.</p>
-      </div>
+    <div class="wrap">
+      <header><img src="/images/brand/expertspro-logo.svg" alt="ExpertsPro" /></header>
 
-      <form id="enquiry" novalidate>
-        <div class="row">
-          <div>
-            <label for="name">Full name</label>
-            <input id="name" name="name" autocomplete="name" required />
-          </div>
-          <div>
-            <label for="company">Company <span class="optional">(optional)</span></label>
-            <input id="company" name="company" autocomplete="organization" />
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div>
-            <label for="phone">Phone / WhatsApp</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" />
-          </div>
-        </div>
-        <div>
-          <label for="interest">What can we help with?</label>
-          <select id="interest" name="interest">
-            <option value="">Choose one</option>
-            <option>SEO</option>
-            <option>Social media marketing</option>
-            <option>Performance ads (Google / Meta)</option>
-            <option>Website development</option>
-            <option>Branding &amp; content</option>
-            <option>AI &amp; automation</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div>
-          <label for="message">Tell us a bit more <span class="optional">(optional)</span></label>
-          <textarea id="message" name="message" placeholder="Your goals, timeline, budget…"></textarea>
-        </div>
-        <div class="hp" aria-hidden="true">
-          <label for="website">Leave this empty</label>
-          <input id="website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-        <p class="error" id="error" role="alert"></p>
-        <button type="submit" id="submit">Send enquiry</button>
-        <p class="note">We'll only use your details to respond to this enquiry.</p>
-      </form>
+      <section>
+        <p class="eyebrow">Contact ExpertsPro</p>
+        <h1>Ready to make your enterprise <span>intelligent?</span></h1>
+        <p class="lede">Tell us about your platforms, data or AI goals. Start a conversation with an ExpertsPro expert about practical next steps.</p>
+        <ul class="points">
+          <li>A senior expert, not a sales script</li>
+          <li>Practical recommendations in the first conversation</li>
+          <li>No obligation</li>
+        </ul>
+      </section>
 
-      <div class="success" id="success" role="status">
-        <div class="tick">✓</div>
-        <h2>Thanks, we've got it!</h2>
-        <p>Someone from the ExpertsPro team will contact you shortly.</p>
-      </div>
-    </main>
+      <section class="card">
+        <div id="formWrap">
+          <h2>Talk to an expert</h2>
+          <p class="sub">We aim to respond to every enquiry within 24 hours.</p>
+          <form id="enquiry" novalidate>
+            <div>
+              <label for="name">Full name<span class="req">*</span></label>
+              <input id="name" name="name" autocomplete="name" maxlength="100" required />
+            </div>
+            <div>
+              <label for="email">Email<span class="req">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="255" required />
+            </div>
+            <div>
+              <label for="company">Company<span class="req">*</span></label>
+              <input id="company" name="company" autocomplete="organization" maxlength="150" required />
+            </div>
+            <div>
+              <label for="phone">Phone / WhatsApp <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Include country code" />
+            </div>
+            <div>
+              <label for="role">Role<span class="req">*</span></label>
+              <select id="role" name="role" required>
+                <option value="">Select</option>
+                <option>C-suite</option>
+                <option>VP / Director</option>
+                <option>Manager</option>
+                <option>Founder / Owner</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="interest">Area of interest<span class="req">*</span></label>
+              <select id="interest" name="interest" required>
+                <option value="">Select</option>
+                <option>ServiceNow</option>
+                <option>Digital Transformation</option>
+                <option>Data, AI &amp; ML</option>
+                <option>Cybersecurity</option>
+                <option>AI agents</option>
+                <option>SignSleek e-signature</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="message">How can we help? <span class="opt">(optional)</span></label>
+              <textarea id="message" name="message" maxlength="2000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="consent full">
+              <input id="consent" type="checkbox" required />
+              <span>I agree to the <a href="https://expertspro.io/privacy-policy" target="_blank" rel="noopener">privacy policy</a> and to be contacted about my enquiry.<span class="req">*</span></span>
+            </label>
+            <p class="error full" id="error" role="alert"></p>
+            <button class="full" type="submit" id="submit">Send enquiry</button>
+          </form>
+        </div>
+        <div class="success" id="success" role="status">
+          <div class="tick">✓</div>
+          <h2>Thank you, we've got it.</h2>
+          <p>An ExpertsPro specialist will get back to you within 24 hours.</p>
+        </div>
+      </section>
+    </div>
 
     <script>
-      // Submissions go to the "Lead capture (website & social)" workflow in the CRM.
+      // Submissions go to the CRM workflow "Enquiry link leads (public)".
       var WEBHOOK_URL =
-        '/webhooks/workflows/6d545b9e-e18f-410a-80c1-9fd071c4bb4c/43e1295a-2bf9-4b1c-a789-e48ddfe03363';
-      var SOURCES = ['WEBSITE', 'INSTAGRAM', 'FACEBOOK', 'LINKEDIN', 'WHATSAPP', 'GOOGLE_ADS', 'REFERRAL', 'EVENT', 'OTHER'];
+        '/webhooks/workflows/6d545b9e-e18f-410a-80c1-9fd071c4bb4c/2828903f-4403-4098-a748-81ac53627eb9';
 
+      var BRANDS = { expertspro: ['EXPERTSPRO', 'ExpertsPro'], signsleek: ['SIGNSLEEK', 'SignSleek'],
+        stadium365: ['STADIUM_365', 'Stadium 365'], kodoworks: ['KODOWORKS', 'KodoWorks'] };
       var params = new URLSearchParams(window.location.search);
-      var source = (params.get('source') || params.get('utm_source') || 'website').toUpperCase().replace(/[^A-Z]+/g, '_');
-      if (source === 'GOOGLE' || source === 'ADS') source = 'GOOGLE_ADS';
-      if (source === 'IG') source = 'INSTAGRAM';
-      if (source === 'FB' || source === 'META') source = 'FACEBOOK';
-      if (SOURCES.indexOf(source) === -1) source = 'OTHER';
-      var campaign = params.get('campaign') || params.get('utm_campaign') || '';
+      var brand = BRANDS[(params.get('brand') || 'expertspro').toLowerCase().replace(/[^a-z0-9]/g, '')] || BRANDS.expertspro;
+      if (brand[0] === 'SIGNSLEEK') document.getElementById('interest').value = 'SignSleek e-signature';
+
+      // Same channel rules as the websites: ?source= wins, then UTM tags, then the referrer.
+      function detectSource() {
+        var explicit = (params.get('source') || '').toLowerCase();
+        var utm = (params.get('utm_source') || '').toLowerCase();
+        var medium = (params.get('utm_medium') || '').toLowerCase();
+        var ref = (document.referrer || '').toLowerCase();
+        var s = explicit || utm;
+        if (/^(ig|insta)/.test(s) || s.indexOf('instagram') > -1) return 'INSTAGRAM';
+        if (/^(fb|meta)/.test(s) || s.indexOf('facebook') > -1) return 'FACEBOOK';
+        if (s.indexOf('linkedin') > -1 || s === 'li') return 'LINKEDIN';
+        if (s.indexOf('whatsapp') > -1 || s === 'wa') return 'WHATSAPP';
+        if (s.indexOf('google') > -1 && /cpc|paid|ppc|ads/.test(medium + s)) return 'GOOGLE_ADS';
+        if (params.get('gclid')) return 'GOOGLE_ADS';
+        if (/email|newsletter|mail/.test(s + medium)) return 'EMAIL';
+        if (/referral|partner/.test(s + medium)) return 'REFERRAL';
+        if (/event|conference|webinar/.test(s + medium)) return 'EVENT';
+        if (s) return 'OTHER';
+        if (/google\.|bing\.|duckduckgo\.|yahoo\./.test(ref)) return 'SEARCH';
+        if (ref.indexOf('linkedin') > -1) return 'LINKEDIN';
+        if (ref.indexOf('instagram') > -1) return 'INSTAGRAM';
+        if (ref.indexOf('facebook') > -1) return 'FACEBOOK';
+        return ref ? 'WEBSITE' : 'DIRECT';
+      }
 
       var form = document.getElementById('enquiry');
       var errorBox = document.getElementById('error');
       var submitButton = document.getElementById('submit');
+      var value = function (id) { return document.getElementById(id).value.trim(); };
 
-      function showError(text) {
+      function fail(id, text) {
+        if (id) {
+          var el = document.getElementById(id);
+          el.setAttribute('aria-invalid', 'true');
+          el.focus();
+        }
         errorBox.textContent = text;
         errorBox.style.display = 'block';
       }
@@ -193,11 +252,15 @@
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         errorBox.style.display = 'none';
-        var value = function (id) { return document.getElementById(id).value.trim(); };
+        Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (el) { el.removeAttribute('aria-invalid'); });
 
         if (value('website')) return; // spam bot filled the hidden field
-        if (!value('name')) return showError('Please enter your name.');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) return showError('Please enter a valid email address.');
+        if (!value('name')) return fail('name', 'Please enter your name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) return fail('email', 'Please enter a valid email address.');
+        if (!value('company')) return fail('company', 'Please enter your company.');
+        if (!value('role')) return fail('role', 'Please select your role.');
+        if (!value('interest')) return fail('interest', 'Please select an area of interest.');
+        if (!document.getElementById('consent').checked) return fail('consent', 'Please agree to the privacy policy so we can reply.');
 
         submitButton.disabled = true;
         submitButton.textContent = 'Sending…';
@@ -206,26 +269,28 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            name: value('name'),
-            email: value('email'),
-            phone: value('phone').replace(/[^\d+]/g, ''),
-            company: value('company'),
-            interest: value('interest'),
-            message: value('message'),
-            source: source,
-            campaign: campaign,
-            page: document.referrer || window.location.href,
+            brand: brand[0], brand_name: brand[1], source: detectSource(),
+            name: value('name'), email: value('email'), phone: value('phone').replace(/[^\d+]/g, ''),
+            company: value('company'), role: value('role'), interest: value('interest'), message: value('message'),
+            utm_source: params.get('utm_source') || params.get('source') || '',
+            utm_medium: params.get('utm_medium') || '',
+            utm_campaign: params.get('utm_campaign') || params.get('campaign') || '',
+            utm_content: [params.get('utm_content'), params.get('utm_term')].filter(Boolean).join(' / '),
+            ad_click: params.get('gclid') ? 'Google' : params.get('fbclid') ? 'Meta' : params.get('li_fat_id') ? 'LinkedIn' : '',
+            referrer: document.referrer || '',
+            landing_page: window.location.href,
+            submit_page: window.location.href,
           }),
         })
           .then(function (response) {
             if (!response.ok) throw new Error('HTTP ' + response.status);
-            form.style.display = 'none';
+            document.getElementById('formWrap').style.display = 'none';
             document.getElementById('success').style.display = 'block';
           })
           .catch(function () {
             submitButton.disabled = false;
             submitButton.textContent = 'Send enquiry';
-            showError('Something went wrong. Please try again, or email us directly.');
+            fail(null, 'Something went wrong. Please try again, or email contact@expertspro.io.');
           });
       });
     </script>

@@ -1,1 +1,0 @@
-import{hw as a,gl as s}from"./index-DziBA_iI.js";const p=(r,e)=>e>0?a.FAILED:r>0?a.BEHIND:a.UP_TO_DATE,c=(r,e,t)=>e>0&&r>0?s._({id:"8ob0vY",values:{0:e+r}}):e>0?s._({id:"nRKZKb",values:{failedCount:e}}):r>0?s._({id:"y9covz",values:{behindCount:r}}):t;export{p as a,c as g};

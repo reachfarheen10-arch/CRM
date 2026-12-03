@@ -1,1 +1,0 @@
-import{hx as t,gy as o,hy as s,gF as e}from"./index-DziBA_iI.js";import{S as r}from"./SettingsNonCompositeFieldTypeConfigs-CMiWMLFu.js";const I=a=>{if(t(a)||a===o.RELATION)return r[a]?.label;if(s(a))return e[a]?.label};export{I as g};

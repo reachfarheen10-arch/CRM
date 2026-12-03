@@ -1,0 +1,1 @@
+import{gd as e,hu as i,hv as r,gl as n}from"./index-2JpuNssy.js";const a=({status:t})=>e.jsxs(e.Fragment,{children:[t===i.OPERATIONAL&&e.jsx(r,{color:"green",text:n._({id:"8m1COB"}),weight:"medium"}),t===i.OUTAGE&&e.jsx(r,{color:"red",text:n._({id:"yL8XdR"}),weight:"medium"})]});export{a as S};

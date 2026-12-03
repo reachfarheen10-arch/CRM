@@ -1,1 +1,0 @@
-import{fV as s,fW as o,hz as e}from"./index-DziBA_iI.js";const D=s.createContext({isDragging:!1}),c=({navigationMenuItemSection:a,droppableId:t})=>{if(!o(t))return!1;const n=a==="workspace"?e.WORKSPACE_DROPPABLE_PREFIX:e.FAVORITE_DROPPABLE_PREFIX;return t.startsWith(n)},r="::",g=(a,t)=>`${a}${r}${t}`;export{D as N,c,g};

@@ -234,6 +234,109 @@ index d65c17f9..5c3c78c3 100644
      </StyledLinksContainer>
    );
  };
+diff --git a/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx b/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
+index 640ad9bb..dcc9fb81 100644
+--- a/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
++++ b/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
+@@ -1,10 +1,8 @@
+ import { useLingui } from '@lingui/react/macro';
+ import { SettingsPath } from 'twenty-shared/types';
+-import { IconHelpCircle, IconSettings } from 'twenty-ui/display';
++import { IconSettings } from 'twenty-ui/display';
+ import { AnimatedExpandableContainer } from 'twenty-ui/layout';
+ 
+-import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
+-import { getDocumentationUrl } from '@/support/utils/getDocumentationUrl';
+ import { useAtomStateValue } from '@/ui/utilities/state/jotai/hooks/useAtomStateValue';
+ 
+ import { NavigationDrawerAnimatedCollapseWrapper } from '@/ui/navigation/navigation-drawer/components/NavigationDrawerAnimatedCollapseWrapper';
+@@ -19,7 +17,6 @@ import { useNavigateSettings } from '~/hooks/useNavigateSettings';
+ export const NavigationDrawerOtherSection = () => {
+   const { t } = useLingui();
+   const navigateSettings = useNavigateSettings();
+-  const currentWorkspaceMember = useAtomStateValue(currentWorkspaceMemberState);
+ 
+   const { toggleNavigationSection } = useNavigationSection('Other');
+   const isNavigationSectionOpen = useAtomFamilyStateValue(
+@@ -52,13 +49,6 @@ export const NavigationDrawerOtherSection = () => {
+           Icon={IconSettings}
+           onClick={handleSettingsClick}
+         />
+-        <NavigationDrawerItem
+-          label={t`Documentation`}
+-          to={getDocumentationUrl({
+-            locale: currentWorkspaceMember?.locale,
+-          })}
+-          Icon={IconHelpCircle}
+-        />
+       </AnimatedExpandableContainer>
+     </NavigationDrawerSection>
+   );
+diff --git a/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx b/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
+index f27e452f..530d61e1 100644
+--- a/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
++++ b/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
+@@ -9,14 +9,7 @@ import { LayoutCustomizationBar } from '@/layout-customization/components/Layout
+ import { AppNavigationDrawer } from '@/navigation/components/AppNavigationDrawer';
+ import { MobileNavigationBar } from '@/navigation/components/MobileNavigationBar';
+ import { PageDragDropProvider } from '@/navigation-menu-item/display/dnd/providers/PageDragDropProvider';
+-import { BackgroundMockNavigationDrawer } from '@/sign-in-background-mock/components/BackgroundMockNavigationDrawer';
+-import { Suspense, lazy } from 'react';
+ 
+-const BackgroundMockPage = lazy(() =>
+-  import('@/sign-in-background-mock/components/BackgroundMockPage').then(
+-    (module) => ({ default: module.BackgroundMockPage }),
+-  ),
+-);
+ import { useShowFullscreen } from '@/ui/layout/fullscreen/hooks/useShowFullscreen';
+ import { useShowAuthModal } from '@/ui/layout/hooks/useShowAuthModal';
+ import { useIsMobile } from '@/ui/utilities/responsive/hooks/useIsMobile';
+@@ -24,6 +17,20 @@ import { styled } from '@linaria/react';
+ import { AnimatePresence, LayoutGroup } from 'framer-motion';
+ import { Outlet } from 'react-router-dom';
+ import { themeCssVariables } from 'twenty-ui/theme-constants';
++// ExpertsPro sign-in backdrop: replaces Twenty's mock CRM screenshot.
++const StyledBrandBackdrop = styled.div`
++  background-color: #0b1220;
++  background-image:
++    radial-gradient(circle at 20% 15%, rgba(0, 117, 255, 0.35), transparent 45%),
++    radial-gradient(circle at 85% 80%, rgba(34, 199, 214, 0.18), transparent 40%),
++    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
++    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
++  background-size: auto, auto, 48px 48px, 48px 48px;
++  flex: 1;
++  min-height: 100vh;
++  width: 100%;
++`;
++
+ const StyledLayout = styled.div`
+   background: ${themeCssVariables.background.noisy};
+   display: flex;
+@@ -73,22 +80,14 @@ export const DefaultLayout = () => {
+             <StyledPageContainer>
+               <PageDragDropProvider>
+                 {!showAuthModal && <KeyboardShortcutMenu />}
+-                {showAuthModal ? (
+-                  <StyledNavigationDrawerWrapper>
+-                    <BackgroundMockNavigationDrawer />
+-                  </StyledNavigationDrawerWrapper>
+-                ) : useShowFullScreen ? null : (
++                {showAuthModal ? null : useShowFullScreen ? null : (
+                   <StyledNavigationDrawerWrapper>
+                     <AppNavigationDrawer />
+                   </StyledNavigationDrawerWrapper>
+                 )}
+                 {showAuthModal ? (
+                   <>
+-                    <StyledMainContainer>
+-                      <Suspense fallback={null}>
+-                        <BackgroundMockPage />
+-                      </Suspense>
+-                    </StyledMainContainer>
++                    <StyledBrandBackdrop />
+                     <AnimatePresence mode="wait">
+                       <LayoutGroup>
+                         <AuthModal>
 diff --git a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts b/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts
 index 7428bf82..852ca14a 100644
 --- a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts
