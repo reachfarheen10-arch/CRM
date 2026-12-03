@@ -1,0 +1,38 @@
+# ExpertsPro CRM
+
+Internal CRM for the ExpertsPro team, built on [Twenty](https://github.com/twentyhq/twenty) (open source, AGPL-3.0), rebranded and hosted on Railway.
+
+## What's in this repo
+
+| Path | What it is |
+|---|---|
+| `front/` | The ExpertsPro-branded web app, pre-built from Twenty **v2.9.0** with our name, logo, colours and wording. |
+| `Dockerfile` | Takes the official Twenty server image (same version), swaps in `front/`, and rebrands the emails. |
+| `railway.json` | Tells Railway to build with the Dockerfile and how to check the app is healthy. |
+| `branding/` | The source code changes applied to Twenty, as a patch, plus our logo files. Used when upgrading. |
+| `docs/` | How things are set up and how to upgrade. |
+
+## How it runs (Railway project "ExpertsPro CRM")
+
+| Service | Job |
+|---|---|
+| **crm** | The web app and API your team uses. Built from this repo. Runs database updates on start. |
+| **worker** | Background jobs: email/calendar sync, workflows, imports. Same build, different start command. |
+| **Postgres** | The database. All CRM data lives here, on a persistent volume. |
+| **Redis** | Queue and cache for the app and worker. |
+
+Every push to `main` redeploys `crm` and `worker` automatically.
+
+## Day-to-day
+
+- **Add a teammate:** Settings → Members → Invite (copy the invite link if email isn't set up).
+- **Change workspace logo/name:** Settings → General.
+- **Backups:** Railway → Postgres service → Backups (enable a daily schedule).
+
+## Upgrading Twenty
+
+See [docs/UPGRADING.md](docs/UPGRADING.md). Short version: rebuild `front/` from the new Twenty tag with the branding patch applied, then bump `TWENTY_VERSION` in the `Dockerfile`. The two versions must always match.
+
+## License
+
+Twenty is AGPL-3.0. This is internal use only, which AGPL permits. If ExpertsPro ever offers this CRM to people outside the company over a network, the modified source must be offered to them too.

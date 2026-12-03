@@ -1,0 +1,1 @@
+import{gM as a,fW as r}from"./index-DoMae3kP.js";const i=a({key:"playgroundApiKeyState",defaultValue:null}),n=(e,t=0)=>r(e)&&new Date(e.expiresAt).getTime()-Date.now()>t;var p=(function(e){return e.METADATA="metadata",e.CORE="core",e})({});export{p as P,n as i,i as p};

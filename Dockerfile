@@ -1,0 +1,46 @@
+# ExpertsPro CRM
+#
+# Built on the official Twenty server image, with:
+#   1. our branded web app (front/), built from Twenty at the same version, and
+#   2. ExpertsPro wording and logo patched into the transactional emails.
+#
+# To upgrade: rebuild front/ from the new Twenty tag (see docs/UPGRADING.md)
+# and change TWENTY_VERSION below to match. The two must always be the same version.
+
+ARG TWENTY_VERSION=v2.9.0
+FROM twentycrm/twenty:${TWENTY_VERSION}
+
+# Public URL of this CRM, used for the logo in emails. Railway passes the
+# service variable of the same name in at build time.
+ARG SERVER_URL=https://crm.expertspro.io
+
+USER root
+
+# 1. Branded web app replaces Twenty's.
+RUN rm -rf /app/packages/twenty-server/dist/front
+COPY --chown=1000 front /app/packages/twenty-server/dist/front
+
+# 2. Email wording and logo. Only exact phrases are replaced, never bare "Twenty",
+#    because the compiled code uses that word in internal names.
+RUN set -e; \
+    LOGO_URL="${SERVER_URL%/}/images/icons/windows11/Square150x150Logo.scale-100.png"; \
+    for dir in /app/packages/twenty-emails/dist /app/packages/twenty-server/dist; do \
+      find "$dir" -path "$dir/front" -prune -o -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | \
+      xargs -0 sed -i \
+        -e 's|https://app.twenty.com/images/icons/windows11/Square150x150Logo.scale-100.png|'"$LOGO_URL"'|g' \
+        -e 's|Welcome to Twenty: Please Confirm Your Email|Welcome to ExpertsPro CRM: Please Confirm Your Email|g' \
+        -e 's|Join your team on Twenty|Join your team on ExpertsPro CRM|g' \
+        -e 's|(via Twenty)|(via ExpertsPro CRM)|g' \
+        -e 's|your Twenty account|your ExpertsPro CRM account|g' \
+        -e 's|an account on Twenty!|an account on ExpertsPro CRM!|g' \
+        -e 's|Connect to Twenty|Connect to ExpertsPro CRM|g' \
+        -e 's|What is Twenty?|What is ExpertsPro CRM?|g' \
+        -e 's|Twenty.com, Public Benefit Corporation|ExpertsPro · expertspro.io|g' \
+        -e 's|Twenty logo|ExpertsPro logo|g' \
+        -e 's|Twenty email|ExpertsPro CRM|g' \
+        -e "s|Visit Twenty's website|Visit the ExpertsPro website|g" \
+        -e 's|https://twenty.com"|https://expertspro.io"|g' \
+        -e 's|https://www.twenty.com"|https://expertspro.io"|g'; \
+    done
+
+USER 1000

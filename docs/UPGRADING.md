@@ -1,0 +1,28 @@
+# Upgrading to a new Twenty version
+
+The branded web app in `front/` and the server image in the `Dockerfile` must be the **same Twenty version**. Upgrade both together.
+
+1. Check the release notes for the new tag at https://github.com/twentyhq/twenty/releases. Look for breaking changes.
+2. **Back up the database first:** Railway → Postgres → Backups → create a backup.
+3. Get the new version of Twenty and apply our branding:
+
+   ```bash
+   git clone --depth 1 --branch vX.Y.Z https://github.com/twentyhq/twenty.git
+   cd twenty
+   git apply ../crm/branding/twenty-branding.patch   # fix any conflicts by hand
+   cp -r ../crm/branding/public/images/icons ../crm/branding/public/images/brand packages/twenty-front/public/images/
+   ```
+
+4. Rebrand the English wording in `packages/twenty-front/src/locales/en.po`: in `msgstr` lines only, replace `Twenty team` with `your ExpertsPro admin`, `Twenty fields` with `CRM fields`, and remaining `Twenty` with `ExpertsPro CRM`. Leave `msgid` lines alone.
+5. Build, using the Node version in Twenty's `.nvmrc` and the Yarn bundled in `.yarn/releases`:
+
+   ```bash
+   yarn workspaces focus twenty twenty-front twenty-front-component-renderer twenty-ui twenty-shared twenty-sdk twenty-client-sdk
+   npx nx run twenty-front:lingui:compile      # do NOT run lingui:extract, it resets en.po
+   NODE_OPTIONS="--max-old-space-size=11000" npx nx build twenty-front
+   ```
+
+   The build needs roughly 12 GB of RAM.
+
+6. Replace `front/` in this repo with `packages/twenty-front/build/`, set `TWENTY_VERSION` in the `Dockerfile` to the new tag, commit and push. Railway redeploys, and the server runs its database upgrade on start.
+7. Check the deploy logs for "Successfully migrated DB!", then sign in and spot-check Leads, Opportunities and a workflow.

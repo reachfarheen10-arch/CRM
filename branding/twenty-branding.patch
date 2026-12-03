@@ -1,0 +1,550 @@
+diff --git a/packages/twenty-front/index.html b/packages/twenty-front/index.html
+index dd8a6b77..001e1d86 100644
+--- a/packages/twenty-front/index.html
++++ b/packages/twenty-front/index.html
+@@ -12,22 +12,22 @@
+     <link rel="apple-touch-icon" href="/images/icons/ios/192.png" />
+     <link rel="manifest" href="/manifest.json" />
+ 
+-    <meta name="theme-color" content="#000000" />
+-    <meta name="description" content="A modern open-source CRM" />
++    <meta name="theme-color" content="#0075FF" />
++    <meta name="description" content="ExpertsPro CRM: leads, deals and customers in one place" />
+     <meta
+       property="og:image"
+-      content="https://raw.githubusercontent.com/twentyhq/twenty/main/docs/static/img/social-card.png"
++      content="/images/brand/expertspro-logo.png"
+     />
+-    <meta property="og:description" content="A modern open-source CRM" />
+-    <meta property="og:title" content="Twenty" />
++    <meta property="og:description" content="ExpertsPro CRM: leads, deals and customers in one place" />
++    <meta property="og:title" content="ExpertsPro CRM" />
+     <meta name="twitter:card" content="summary_large_image" />
+     <meta
+       name="twitter:image"
+-      content="https://raw.githubusercontent.com/twentyhq/twenty/main/docs/static/img/social-card.png"
++      content="/images/brand/expertspro-logo.png"
+     />
+ 
+-    <meta name="twitter:description" content="A modern open-source CRM" />
+-    <meta name="twitter:title" content="Twenty" />
++    <meta name="twitter:description" content="ExpertsPro CRM: leads, deals and customers in one place" />
++    <meta name="twitter:title" content="ExpertsPro CRM" />
+     <link
+       rel="stylesheet"
+       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+@@ -37,7 +37,7 @@
+       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&display=swap"
+     />
+ 
+-    <title>Twenty</title>
++    <title>ExpertsPro CRM</title>
+     <!-- BEGIN: Twenty Config -->
+     <script id="twenty-env-config">
+       window._env_ = {
+diff --git a/packages/twenty-front/public/manifest.json b/packages/twenty-front/public/manifest.json
+index 420bdd44..38a0d54a 100644
+--- a/packages/twenty-front/public/manifest.json
++++ b/packages/twenty-front/public/manifest.json
+@@ -1,9 +1,9 @@
+ {
+-  "short_name": "Twenty",
+-  "name": "Twenty",
++  "short_name": "ExpertsPro",
++  "name": "ExpertsPro CRM",
+   "start_url": ".",
+   "display": "standalone",
+-  "theme_color": "#000000",
++  "theme_color": "#0075FF",
+   "background_color": "#ffffff",
+   "icons": [
+     {
+@@ -455,4 +455,4 @@
+       "sizes": "1024x1024"
+     }
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/packages/twenty-front/src/modules/activities/timeline-activities/utils/getTimelineActivityAuthorFullName.ts b/packages/twenty-front/src/modules/activities/timeline-activities/utils/getTimelineActivityAuthorFullName.ts
+index 22651e07..17eb4320 100644
+--- a/packages/twenty-front/src/modules/activities/timeline-activities/utils/getTimelineActivityAuthorFullName.ts
++++ b/packages/twenty-front/src/modules/activities/timeline-activities/utils/getTimelineActivityAuthorFullName.ts
+@@ -11,5 +11,5 @@ export const getTimelineActivityAuthorFullName = (
+       ? 'You'
+       : `${event.workspaceMember?.name.firstName} ${event.workspaceMember?.name.lastName}`;
+   }
+-  return 'Twenty';
++  return 'ExpertsPro CRM';
+ };
+diff --git a/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx b/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx
+index 9ec5093f..72d7af21 100644
+--- a/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx
++++ b/packages/twenty-front/src/modules/applications/components/AppConnectionHeader.tsx
+@@ -64,7 +64,7 @@ export const AppConnectionHeader = ({
+   return (
+     <StyledContainer>
+       <StyledAppLogoTile>
+-        <StyledAppLogo src={'/images/integrations/twenty-logo.svg'} alt="" />
++        <StyledAppLogo src={'/images/brand/expertspro-icon.svg'} alt="" />
+       </StyledAppLogoTile>
+       <StyledLinkIconContainer aria-hidden>
+         <IconRefresh size={theme.icon.size.md} stroke={theme.icon.stroke.lg} />
+diff --git a/packages/twenty-front/src/modules/auth/components/Logo.tsx b/packages/twenty-front/src/modules/auth/components/Logo.tsx
+index 0a4dc099..fdda542a 100644
+--- a/packages/twenty-front/src/modules/auth/components/Logo.tsx
++++ b/packages/twenty-front/src/modules/auth/components/Logo.tsx
+@@ -57,7 +57,7 @@ export const Logo = ({
+   onClick,
+ }: LogoProps) => {
+   const { redirectToDefaultDomain } = useRedirectToDefaultDomain();
+-  const defaultPrimaryLogoUrl = `${window.location.origin}/images/icons/android/android-launchericon-192-192.png`;
++  const defaultPrimaryLogoUrl = `${window.location.origin}/images/brand/expertspro-icon.png`;
+ 
+   const primaryLogoUrl = getImageAbsoluteURI({
+     imageUrl: primaryLogo ?? defaultPrimaryLogoUrl,
+diff --git a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx b/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
+index d65c17f9..51e3b667 100644
+--- a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
++++ b/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
+@@ -5,23 +5,6 @@ import { useWorkspaceBypass } from '@/auth/sign-in-up/hooks/useWorkspaceBypass';
+ import { useIsCurrentLocationOnAWorkspace } from '@/domain-manager/hooks/useIsCurrentLocationOnAWorkspace';
+ import { themeCssVariables } from 'twenty-ui/theme-constants';
+ 
+-const StyledCopyContainer = styled.div`
+-  align-items: center;
+-  color: ${themeCssVariables.font.color.tertiary};
+-  font-size: ${themeCssVariables.font.size.sm};
+-  max-width: 280px;
+-  text-align: center;
+-
+-  & > a {
+-    color: ${themeCssVariables.font.color.tertiary};
+-    text-decoration: none;
+-
+-    &:hover {
+-      text-decoration: underline;
+-    }
+-  }
+-`;
+-
+ const StyledLinksContainer = styled.div`
+   align-items: center;
+   color: ${themeCssVariables.font.color.tertiary};
+@@ -60,28 +43,9 @@ export const FooterNote = () => {
+   const { shouldOfferBypass, shouldUseBypass, enableBypass } =
+     useWorkspaceBypass();
+ 
++  // Internal ExpertsPro deployment: no third-party legal footer.
+   if (!isOnAWorkspace) {
+-    return (
+-      <StyledCopyContainer>
+-        <Trans>By using Twenty, you agree to the</Trans>{' '}
+-        <a
+-          href="https://twenty.com/legal/terms"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-        >
+-          <Trans>Terms of Service</Trans>
+-        </a>{' '}
+-        <Trans>and</Trans>{' '}
+-        <a
+-          href="https://twenty.com/legal/privacy"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-        >
+-          <Trans>Privacy Policy</Trans>
+-        </a>
+-        .
+-      </StyledCopyContainer>
+-    );
++    return null;
+   }
+ 
+   return (
+diff --git a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts b/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts
+index 7428bf82..852ca14a 100644
+--- a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts
++++ b/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceLogo.ts
+@@ -1,2 +1,2 @@
+ export const DEFAULT_WORKSPACE_LOGO =
+-  'https://twentyhq.github.io/placeholder-images/workspaces/twenty-logo.png';
++  '/images/brand/expertspro-icon.png';
+diff --git a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceName.ts b/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceName.ts
+index de9ed6e9..97b8d717 100644
+--- a/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceName.ts
++++ b/packages/twenty-front/src/modules/ui/navigation/navigation-drawer/constants/DefaultWorkspaceName.ts
+@@ -1 +1 @@
+-export const DEFAULT_WORKSPACE_NAME = 'Twenty';
++export const DEFAULT_WORKSPACE_NAME = 'ExpertsPro';
+diff --git a/packages/twenty-front/src/utils/title-utils.ts b/packages/twenty-front/src/utils/title-utils.ts
+index 61881694..f8494195 100644
+--- a/packages/twenty-front/src/utils/title-utils.ts
++++ b/packages/twenty-front/src/utils/title-utils.ts
+@@ -57,6 +57,6 @@ export const getPageTitleFromPath = (pathname: string): string => {
+     case SettingsPathPrefixes.Community:
+       return t`Community - Settings`;
+     default:
+-      return 'Twenty';
++      return 'ExpertsPro CRM';
+   }
+ };
+diff --git a/packages/twenty-ui/src/theme/constants/AccentDark.ts b/packages/twenty-ui/src/theme/constants/AccentDark.ts
+index a8fad2b9..c6cc546d 100644
+--- a/packages/twenty-ui/src/theme/constants/AccentDark.ts
++++ b/packages/twenty-ui/src/theme/constants/AccentDark.ts
+@@ -1,4 +1,4 @@
+-import * as RadixColors from '@radix-ui/colors';
++import { BRAND_DARK } from './BrandColors';
+ import { COLOR_DARK } from '@ui/theme/constants/ColorsDark';
+ 
+ export const ACCENT_DARK = {
+@@ -8,16 +8,16 @@ export const ACCENT_DARK = {
+   quaternary: COLOR_DARK.blue2,
+   accent3570: COLOR_DARK.blue8,
+   accent4060: COLOR_DARK.blue8,
+-  accent1: RadixColors.indigoDarkP3.indigo1,
+-  accent2: RadixColors.indigoDarkP3.indigo2,
+-  accent3: RadixColors.indigoDarkP3.indigo3,
+-  accent4: RadixColors.indigoDarkP3.indigo4,
+-  accent5: RadixColors.indigoDarkP3.indigo5,
+-  accent6: RadixColors.indigoDarkP3.indigo6,
+-  accent7: RadixColors.indigoDarkP3.indigo7,
+-  accent8: RadixColors.indigoDarkP3.indigo8,
+-  accent9: RadixColors.indigoDarkP3.indigo9,
+-  accent10: RadixColors.indigoDarkP3.indigo10,
+-  accent11: RadixColors.indigoDarkP3.indigo11,
+-  accent12: RadixColors.indigoDarkP3.indigo12,
++  accent1: BRAND_DARK.brand1,
++  accent2: BRAND_DARK.brand2,
++  accent3: BRAND_DARK.brand3,
++  accent4: BRAND_DARK.brand4,
++  accent5: BRAND_DARK.brand5,
++  accent6: BRAND_DARK.brand6,
++  accent7: BRAND_DARK.brand7,
++  accent8: BRAND_DARK.brand8,
++  accent9: BRAND_DARK.brand9,
++  accent10: BRAND_DARK.brand10,
++  accent11: BRAND_DARK.brand11,
++  accent12: BRAND_DARK.brand12,
+ };
+diff --git a/packages/twenty-ui/src/theme/constants/AccentLight.ts b/packages/twenty-ui/src/theme/constants/AccentLight.ts
+index 5895d44a..25a6f718 100644
+--- a/packages/twenty-ui/src/theme/constants/AccentLight.ts
++++ b/packages/twenty-ui/src/theme/constants/AccentLight.ts
+@@ -1,4 +1,4 @@
+-import * as RadixColors from '@radix-ui/colors';
++import { BRAND_LIGHT } from './BrandColors';
+ import { COLOR_LIGHT } from '@ui/theme/constants/ColorsLight';
+ 
+ export const ACCENT_LIGHT = {
+@@ -8,16 +8,16 @@ export const ACCENT_LIGHT = {
+   quaternary: COLOR_LIGHT.blue2,
+   accent3570: COLOR_LIGHT.blue8,
+   accent4060: COLOR_LIGHT.blue8,
+-  accent1: RadixColors.indigoP3.indigo1,
+-  accent2: RadixColors.indigoP3.indigo2,
+-  accent3: RadixColors.indigoP3.indigo3,
+-  accent4: RadixColors.indigoP3.indigo4,
+-  accent5: RadixColors.indigoP3.indigo5,
+-  accent6: RadixColors.indigoP3.indigo6,
+-  accent7: RadixColors.indigoP3.indigo7,
+-  accent8: RadixColors.indigoP3.indigo8,
+-  accent9: RadixColors.indigoP3.indigo9,
+-  accent10: RadixColors.indigoP3.indigo10,
+-  accent11: RadixColors.indigoP3.indigo11,
+-  accent12: RadixColors.indigoP3.indigo12,
++  accent1: BRAND_LIGHT.brand1,
++  accent2: BRAND_LIGHT.brand2,
++  accent3: BRAND_LIGHT.brand3,
++  accent4: BRAND_LIGHT.brand4,
++  accent5: BRAND_LIGHT.brand5,
++  accent6: BRAND_LIGHT.brand6,
++  accent7: BRAND_LIGHT.brand7,
++  accent8: BRAND_LIGHT.brand8,
++  accent9: BRAND_LIGHT.brand9,
++  accent10: BRAND_LIGHT.brand10,
++  accent11: BRAND_LIGHT.brand11,
++  accent12: BRAND_LIGHT.brand12,
+ };
+diff --git a/packages/twenty-ui/src/theme/constants/BrandColors.ts b/packages/twenty-ui/src/theme/constants/BrandColors.ts
+new file mode 100644
+index 00000000..fb03e00b
+--- /dev/null
++++ b/packages/twenty-ui/src/theme/constants/BrandColors.ts
+@@ -0,0 +1,62 @@
++// ExpertsPro brand scale. Step 9 is Signature Blue #0075FF.
++// Replaces the Radix indigo scale Twenty uses for its "blue" and accent colours.
++
++export const BRAND_LIGHT = {
++  brand1: '#fbfdff',
++  brand2: '#f4f9ff',
++  brand3: '#e6f1ff',
++  brand4: '#d4e7ff',
++  brand5: '#c0dcff',
++  brand6: '#a6ccff',
++  brand7: '#84b7ff',
++  brand8: '#5299ff',
++  brand9: '#0075ff',
++  brand10: '#0068e6',
++  brand11: '#005fd1',
++  brand12: '#0b2550',
++};
++
++export const BRAND_DARK = {
++  brand1: '#0b1220',
++  brand2: '#0f1829',
++  brand3: '#0d2547',
++  brand4: '#002f63',
++  brand5: '#003b77',
++  brand6: '#0a4a8c',
++  brand7: '#165aa6',
++  brand8: '#1d6ac6',
++  brand9: '#0075ff',
++  brand10: '#2b8bff',
++  brand11: '#70b0ff',
++  brand12: '#c9e2ff',
++};
++
++export const BRAND_LIGHT_ALPHA = {
++  brandA1: '#0075ff04',
++  brandA2: '#0075ff0b',
++  brandA3: '#0075ff19',
++  brandA4: '#0075ff2b',
++  brandA5: '#0075ff3f',
++  brandA6: '#0075ff59',
++  brandA7: '#0075ff7b',
++  brandA8: '#0075ffad',
++  brandA9: '#0075ffff',
++  brandA10: '#0068e6ff',
++  brandA11: '#005fd1ff',
++  brandA12: '#0b2550ff',
++};
++
++export const BRAND_DARK_ALPHA = {
++  brandA1: '#0055ff0c',
++  brandA2: '#1a66ff17',
++  brandA3: '#0075ff3a',
++  brandA4: '#0075ff57',
++  brandA5: '#0075ff6b',
++  brandA6: '#1a80ff80',
++  brandA7: '#2a88ff99',
++  brandA8: '#2b8bffbb',
++  brandA9: '#0075ffff',
++  brandA10: '#2b8bffff',
++  brandA11: '#70b0ffff',
++  brandA12: '#c9e2ffff',
++};
+diff --git a/packages/twenty-ui/src/theme/constants/MainColorsDark.ts b/packages/twenty-ui/src/theme/constants/MainColorsDark.ts
+index cd76aba2..fc32b84f 100644
+--- a/packages/twenty-ui/src/theme/constants/MainColorsDark.ts
++++ b/packages/twenty-ui/src/theme/constants/MainColorsDark.ts
+@@ -1,3 +1,4 @@
++import { BRAND_DARK } from './BrandColors';
+ import * as RadixColors from '@radix-ui/colors';
+ import { GRAY_SCALE_DARK } from '@ui/theme/constants/GrayScaleDark';
+ 
+@@ -24,7 +25,7 @@ export const MAIN_COLORS_DARK = {
+   turquoise: RadixColors.tealDarkP3.teal9,
+   cyan: RadixColors.cyanDarkP3.cyan9,
+   sky: RadixColors.skyDarkP3.sky9,
+-  blue: RadixColors.indigoDarkP3.indigo9,
++  blue: BRAND_DARK.brand9,
+ 
+   // Purples & Pinks
+   iris: RadixColors.irisDarkP3.iris9,
+diff --git a/packages/twenty-ui/src/theme/constants/MainColorsLight.ts b/packages/twenty-ui/src/theme/constants/MainColorsLight.ts
+index 4a00386d..4b429181 100644
+--- a/packages/twenty-ui/src/theme/constants/MainColorsLight.ts
++++ b/packages/twenty-ui/src/theme/constants/MainColorsLight.ts
+@@ -1,3 +1,4 @@
++import { BRAND_LIGHT } from './BrandColors';
+ import * as RadixColors from '@radix-ui/colors';
+ import { GRAY_SCALE_LIGHT } from './GrayScaleLight';
+ 
+@@ -24,7 +25,7 @@ export const MAIN_COLORS_LIGHT = {
+   turquoise: RadixColors.tealP3.teal9,
+   cyan: RadixColors.cyanP3.cyan9,
+   sky: RadixColors.skyP3.sky9,
+-  blue: RadixColors.indigoP3.indigo9,
++  blue: BRAND_LIGHT.brand9,
+ 
+   // Purples & Pinks
+   iris: RadixColors.irisP3.iris9,
+diff --git a/packages/twenty-ui/src/theme/constants/SecondaryColorsDark.ts b/packages/twenty-ui/src/theme/constants/SecondaryColorsDark.ts
+index 01e7d116..57d5222f 100644
+--- a/packages/twenty-ui/src/theme/constants/SecondaryColorsDark.ts
++++ b/packages/twenty-ui/src/theme/constants/SecondaryColorsDark.ts
+@@ -1,3 +1,4 @@
++import { BRAND_DARK } from './BrandColors';
+ import * as RadixColors from '@radix-ui/colors';
+ import { GRAY_SCALE_DARK } from '@ui/theme/constants/GrayScaleDark';
+ 
+@@ -54,18 +55,18 @@ export const SECONDARY_COLORS_DARK = {
+   sky11: RadixColors.skyDarkP3.sky11,
+   sky12: RadixColors.skyDarkP3.sky12,
+ 
+-  blue1: RadixColors.indigoDarkP3.indigo1,
+-  blue2: RadixColors.indigoDarkP3.indigo2,
+-  blue3: RadixColors.indigoDarkP3.indigo3,
+-  blue4: RadixColors.indigoDarkP3.indigo4,
+-  blue5: RadixColors.indigoDarkP3.indigo5,
+-  blue6: RadixColors.indigoDarkP3.indigo6,
+-  blue7: RadixColors.indigoDarkP3.indigo7,
+-  blue8: RadixColors.indigoDarkP3.indigo8,
+-  blue9: RadixColors.indigoDarkP3.indigo9,
+-  blue10: RadixColors.indigoDarkP3.indigo10,
+-  blue11: RadixColors.indigoDarkP3.indigo11,
+-  blue12: RadixColors.indigoDarkP3.indigo12,
++  blue1: BRAND_DARK.brand1,
++  blue2: BRAND_DARK.brand2,
++  blue3: BRAND_DARK.brand3,
++  blue4: BRAND_DARK.brand4,
++  blue5: BRAND_DARK.brand5,
++  blue6: BRAND_DARK.brand6,
++  blue7: BRAND_DARK.brand7,
++  blue8: BRAND_DARK.brand8,
++  blue9: BRAND_DARK.brand9,
++  blue10: BRAND_DARK.brand10,
++  blue11: BRAND_DARK.brand11,
++  blue12: BRAND_DARK.brand12,
+ 
+   purple1: RadixColors.purpleDarkP3.purple1,
+   purple2: RadixColors.purpleDarkP3.purple2,
+diff --git a/packages/twenty-ui/src/theme/constants/SecondaryColorsLight.ts b/packages/twenty-ui/src/theme/constants/SecondaryColorsLight.ts
+index 755c8177..c28e333a 100644
+--- a/packages/twenty-ui/src/theme/constants/SecondaryColorsLight.ts
++++ b/packages/twenty-ui/src/theme/constants/SecondaryColorsLight.ts
+@@ -1,3 +1,4 @@
++import { BRAND_LIGHT } from './BrandColors';
+ import * as RadixColors from '@radix-ui/colors';
+ import { GRAY_SCALE_LIGHT } from './GrayScaleLight';
+ 
+@@ -54,18 +55,18 @@ export const SECONDARY_COLORS_LIGHT = {
+   sky11: RadixColors.skyP3.sky11,
+   sky12: RadixColors.skyP3.sky12,
+ 
+-  blue1: RadixColors.indigoP3.indigo1,
+-  blue2: RadixColors.indigoP3.indigo2,
+-  blue3: RadixColors.indigoP3.indigo3,
+-  blue4: RadixColors.indigoP3.indigo4,
+-  blue5: RadixColors.indigoP3.indigo5,
+-  blue6: RadixColors.indigoP3.indigo6,
+-  blue7: RadixColors.indigoP3.indigo7,
+-  blue8: RadixColors.indigoP3.indigo8,
+-  blue9: RadixColors.indigoP3.indigo9,
+-  blue10: RadixColors.indigoP3.indigo10,
+-  blue11: RadixColors.indigoP3.indigo11,
+-  blue12: RadixColors.indigoP3.indigo12,
++  blue1: BRAND_LIGHT.brand1,
++  blue2: BRAND_LIGHT.brand2,
++  blue3: BRAND_LIGHT.brand3,
++  blue4: BRAND_LIGHT.brand4,
++  blue5: BRAND_LIGHT.brand5,
++  blue6: BRAND_LIGHT.brand6,
++  blue7: BRAND_LIGHT.brand7,
++  blue8: BRAND_LIGHT.brand8,
++  blue9: BRAND_LIGHT.brand9,
++  blue10: BRAND_LIGHT.brand10,
++  blue11: BRAND_LIGHT.brand11,
++  blue12: BRAND_LIGHT.brand12,
+ 
+   purple1: RadixColors.purpleP3.purple1,
+   purple2: RadixColors.purpleP3.purple2,
+diff --git a/packages/twenty-ui/src/theme/constants/TransparentColorsDark.ts b/packages/twenty-ui/src/theme/constants/TransparentColorsDark.ts
+index c3aaa82c..293a045a 100644
+--- a/packages/twenty-ui/src/theme/constants/TransparentColorsDark.ts
++++ b/packages/twenty-ui/src/theme/constants/TransparentColorsDark.ts
+@@ -1,3 +1,4 @@
++import { BRAND_DARK_ALPHA } from './BrandColors';
+ import * as RadixColors from '@radix-ui/colors';
+ import { GRAY_SCALE_DARK_ALPHA } from '@ui/theme/constants/GrayScaleDarkAlpha';
+ 
+@@ -41,18 +42,18 @@ export const TRANSPARENT_COLORS_DARK = {
+   sky11: RadixColors.skyDarkA.skyA11,
+   sky12: RadixColors.skyDarkA.skyA12,
+ 
+-  blue1: RadixColors.indigoDarkA.indigoA1,
+-  blue2: RadixColors.indigoDarkA.indigoA2,
+-  blue3: RadixColors.indigoDarkA.indigoA3,
+-  blue4: RadixColors.indigoDarkA.indigoA4,
+-  blue5: RadixColors.indigoDarkA.indigoA5,
+-  blue6: RadixColors.indigoDarkA.indigoA6,
+-  blue7: RadixColors.indigoDarkA.indigoA7,
+-  blue8: RadixColors.indigoDarkA.indigoA8,
+-  blue9: RadixColors.indigoDarkA.indigoA9,
+-  blue10: RadixColors.indigoDarkA.indigoA10,
+-  blue11: RadixColors.indigoDarkA.indigoA11,
+-  blue12: RadixColors.indigoDarkA.indigoA12,
++  blue1: BRAND_DARK_ALPHA.brandA1,
++  blue2: BRAND_DARK_ALPHA.brandA2,
++  blue3: BRAND_DARK_ALPHA.brandA3,
++  blue4: BRAND_DARK_ALPHA.brandA4,
++  blue5: BRAND_DARK_ALPHA.brandA5,
++  blue6: BRAND_DARK_ALPHA.brandA6,
++  blue7: BRAND_DARK_ALPHA.brandA7,
++  blue8: BRAND_DARK_ALPHA.brandA8,
++  blue9: BRAND_DARK_ALPHA.brandA9,
++  blue10: BRAND_DARK_ALPHA.brandA10,
++  blue11: BRAND_DARK_ALPHA.brandA11,
++  blue12: BRAND_DARK_ALPHA.brandA12,
+ 
+   purple1: RadixColors.purpleDarkA.purpleA1,
+   purple2: RadixColors.purpleDarkA.purpleA2,
+diff --git a/packages/twenty-ui/src/theme/constants/TransparentColorsLight.ts b/packages/twenty-ui/src/theme/constants/TransparentColorsLight.ts
+index 22d50526..eeadbb09 100644
+--- a/packages/twenty-ui/src/theme/constants/TransparentColorsLight.ts
++++ b/packages/twenty-ui/src/theme/constants/TransparentColorsLight.ts
+@@ -1,3 +1,4 @@
++import { BRAND_LIGHT_ALPHA } from './BrandColors';
+ import * as RadixColors from '@radix-ui/colors';
+ import { GRAY_SCALE_LIGHT_ALPHA } from '@ui/theme/constants/GrayScaleLightAlpha';
+ 
+@@ -41,18 +42,18 @@ export const TRANSPARENT_COLORS_LIGHT = {
+   sky11: RadixColors.skyA.skyA11,
+   sky12: RadixColors.skyA.skyA12,
+ 
+-  blue1: RadixColors.indigoA.indigoA1,
+-  blue2: RadixColors.indigoA.indigoA2,
+-  blue3: RadixColors.indigoA.indigoA3,
+-  blue4: RadixColors.indigoA.indigoA4,
+-  blue5: RadixColors.indigoA.indigoA5,
+-  blue6: RadixColors.indigoA.indigoA6,
+-  blue7: RadixColors.indigoA.indigoA7,
+-  blue8: RadixColors.indigoA.indigoA8,
+-  blue9: RadixColors.indigoA.indigoA9,
+-  blue10: RadixColors.indigoA.indigoA10,
+-  blue11: RadixColors.indigoA.indigoA11,
+-  blue12: RadixColors.indigoA.indigoA12,
++  blue1: BRAND_LIGHT_ALPHA.brandA1,
++  blue2: BRAND_LIGHT_ALPHA.brandA2,
++  blue3: BRAND_LIGHT_ALPHA.brandA3,
++  blue4: BRAND_LIGHT_ALPHA.brandA4,
++  blue5: BRAND_LIGHT_ALPHA.brandA5,
++  blue6: BRAND_LIGHT_ALPHA.brandA6,
++  blue7: BRAND_LIGHT_ALPHA.brandA7,
++  blue8: BRAND_LIGHT_ALPHA.brandA8,
++  blue9: BRAND_LIGHT_ALPHA.brandA9,
++  blue10: BRAND_LIGHT_ALPHA.brandA10,
++  blue11: BRAND_LIGHT_ALPHA.brandA11,
++  blue12: BRAND_LIGHT_ALPHA.brandA12,
+ 
+   purple1: RadixColors.purpleA.purpleA1,
+   purple2: RadixColors.purpleA.purpleA2,
+diff --git a/packages/twenty-ui/src/theme/index.ts b/packages/twenty-ui/src/theme/index.ts
+index e134b8cc..7321a83e 100644
+--- a/packages/twenty-ui/src/theme/index.ts
++++ b/packages/twenty-ui/src/theme/index.ts
+@@ -20,6 +20,12 @@ export { BORDER_DARK } from './constants/BorderDark';
+ export { BORDER_LIGHT } from './constants/BorderLight';
+ export { BOX_SHADOW_DARK } from './constants/BoxShadowDark';
+ export { BOX_SHADOW_LIGHT } from './constants/BoxShadowLight';
++export {
++  BRAND_LIGHT,
++  BRAND_DARK,
++  BRAND_LIGHT_ALPHA,
++  BRAND_DARK_ALPHA,
++} from './constants/BrandColors';
+ export { CODE_DARK } from './constants/CodeDark';
+ export { CODE_LIGHT } from './constants/CodeLight';
+ export { COLOR_DARK } from './constants/ColorsDark';
