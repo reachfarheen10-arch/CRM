@@ -26,6 +26,7 @@
         --error: #ff6b6b;
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       html, body { margin: 0; }
       body {
         font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -50,6 +51,8 @@
       }
       header { grid-column: 1 / -1; }
       header img { height: 40px; display: block; filter: brightness(0) invert(1); }
+      .wordmark { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+      .wordmark small { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
       .eyebrow {
         display: flex; align-items: center; gap: 12px;
         color: var(--cyan); font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0;
@@ -107,6 +110,9 @@
       .success p { color: var(--muted); margin: 0; line-height: 1.6; }
       @media (max-width: 860px) {
         .wrap { grid-template-columns: 1fr; gap: 28px; }
+        .wrap > section.card { order: 1; }
+        .wrap > section:not(.card) { order: 2; }
+        .wrap > section:not(.card) h1 { font-size: 28px; margin-top: 10px; }
         .lede { font-size: 16px; }
       }
       @media (max-width: 520px) {
@@ -117,12 +123,12 @@
   </head>
   <body>
     <div class="wrap">
-      <header><img src="/images/brand/expertspro-logo.svg" alt="ExpertsPro" /></header>
+      <header><img id="brandLogo" src="/images/brand/expertspro-logo.svg" alt="ExpertsPro" /><p id="brandWordmark" class="wordmark" hidden></p></header>
 
       <section>
-        <p class="eyebrow">Contact ExpertsPro</p>
-        <h1>Ready to make your enterprise <span>intelligent?</span></h1>
-        <p class="lede">Tell us about your platforms, data or AI goals. Start a conversation with an ExpertsPro expert about practical next steps.</p>
+        <p class="eyebrow" id="eyebrow">Contact ExpertsPro</p>
+        <h1 id="headline">Ready to make your enterprise <span>intelligent?</span></h1>
+        <p class="lede" id="lede">Tell us about your platforms, data or AI goals. Start a conversation with an ExpertsPro expert about practical next steps.</p>
         <ul class="points">
           <li>A senior expert, not a sales script</li>
           <li>Practical recommendations in the first conversation</li>
@@ -185,7 +191,7 @@
             </div>
             <label class="consent full">
               <input id="consent" type="checkbox" required />
-              <span>I agree to the <a href="https://expertspro.io/privacy-policy" target="_blank" rel="noopener">privacy policy</a> and to be contacted about my enquiry.<span class="req">*</span></span>
+              <span>I agree to the <a id="privacyLink" href="https://expertspro.io/privacy-policy" target="_blank" rel="noopener">privacy policy</a> and to be contacted about my enquiry.<span class="req">*</span></span>
             </label>
             <p class="error full" id="error" role="alert"></p>
             <button class="full" type="submit" id="submit">Send enquiry</button>
@@ -194,7 +200,7 @@
         <div class="success" id="success" role="status">
           <div class="tick">✓</div>
           <h2>Thank you, we've got it.</h2>
-          <p>An ExpertsPro specialist will get back to you within 24 hours.</p>
+          <p id="successText">An ExpertsPro specialist will get back to you within 24 hours.</p>
         </div>
       </section>
     </div>
@@ -209,6 +215,28 @@
       var params = new URLSearchParams(window.location.search);
       var brand = BRANDS[(params.get('brand') || 'expertspro').toLowerCase().replace(/[^a-z0-9]/g, '')] || BRANDS.expertspro;
       if (brand[0] === 'SIGNSLEEK') document.getElementById('interest').value = 'SignSleek e-signature';
+
+      // Sister brands get their own wording; the ExpertsPro page is the default.
+      var COPY = {
+        SIGNSLEEK: { headline: 'Sign faster with <span>SignSleek</span>',
+          lede: 'Tell us about your team and how you sign documents today. A SignSleek specialist will reply within 24 hours with pricing for your team.' },
+        STADIUM_365: { headline: 'Talk to the <span>Stadium 365</span> team',
+          lede: 'Tell us what you need and a Stadium 365 specialist will reply within 24 hours.' },
+        KODOWORKS: { headline: 'Talk to the <span>KodoWorks</span> team',
+          lede: 'Tell us what you need and a KodoWorks specialist will reply within 24 hours.' },
+      };
+      if (COPY[brand[0]]) {
+        document.title = 'Talk to ' + brand[1];
+        document.getElementById('brandLogo').hidden = true;
+        var mark = document.getElementById('brandWordmark');
+        mark.hidden = false;
+        mark.innerHTML = brand[1] + '<small>Part of the ExpertsPro group</small>';
+        document.getElementById('eyebrow').textContent = 'Contact ' + brand[1];
+        document.getElementById('headline').innerHTML = COPY[brand[0]].headline;
+        document.getElementById('lede').textContent = COPY[brand[0]].lede;
+        document.getElementById('successText').textContent = 'A ' + brand[1] + ' specialist will get back to you within 24 hours.';
+        document.getElementById('privacyLink').textContent = 'ExpertsPro group privacy policy';
+      }
 
       // Same channel rules as the websites: ?source= wins, then UTM tags, then the referrer.
       function detectSource() {
@@ -262,13 +290,16 @@
           return;
         }
         if (!value('name')) return fail('name', 'Please enter your name.');
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) return fail('email', 'Please enter a valid email address.');
+        if (!/^[^\s@]+@(?!-)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(value('email')) || /\.\./.test(value('email'))) return fail('email', 'Please enter a valid email address.');
         var phone = value('phone').replace(/[^\d+]/g, '');
         if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) return fail('phone', 'Please include your country code, e.g. +91 98765 43210, or leave phone empty.');
         if (!value('company')) return fail('company', 'Please enter your company.');
         if (!value('role')) return fail('role', 'Please select your role.');
         if (!value('interest')) return fail('interest', 'Please select an area of interest.');
         if (!document.getElementById('consent').checked) return fail('consent', 'Please agree to the privacy policy so we can reply.');
+
+        // A SignSleek enquiry belongs to SignSleek even without ?brand=signsleek.
+        var chosenBrand = value('interest') === 'SignSleek e-signature' ? BRANDS.signsleek : brand;
 
         submitButton.disabled = true;
         submitButton.textContent = 'Sending…';
@@ -277,7 +308,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            brand: brand[0], brand_name: brand[1], source: detectSource(),
+            brand: chosenBrand[0], brand_name: chosenBrand[1], source: detectSource(),
             name: value('name'), email: value('email'), phone: phone,
             company: value('company'), role: value('role'), interest: value('interest'), message: value('message'),
             utm_source: params.get('utm_source') || params.get('source') || '',

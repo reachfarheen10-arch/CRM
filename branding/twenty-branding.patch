@@ -272,6 +272,41 @@ index d65c17f9..5c3c78c3 100644
      </StyledLinksContainer>
    );
  };
+diff --git a/packages/twenty-front/src/modules/auth/sign-in-up/hooks/useSignInUp.ts b/packages/twenty-front/src/modules/auth/sign-in-up/hooks/useSignInUp.ts
+index e8b2caa4..275ff75c 100644
+--- a/packages/twenty-front/src/modules/auth/sign-in-up/hooks/useSignInUp.ts
++++ b/packages/twenty-front/src/modules/auth/sign-in-up/hooks/useSignInUp.ts
+@@ -92,6 +92,20 @@ export const useSignInUp = (form: UseFormReturn<Form>) => {
+         return enqueueErrorSnackBar({ apolloError: error });
+       }
+ 
++      // ExpertsPro build: invite-only. Without an invite link or token, an unknown
++      // email gets a clear message instead of a sign-up form the server would refuse.
++      const hasInvite =
++        isInviteMode ||
++        isDefined(workspaceInviteHash) ||
++        isDefined(workspacePersonalInviteToken);
++
++      if (data?.checkUserExists.exists !== true && !hasInvite) {
++        return enqueueErrorSnackBar({
++          message:
++            'There is no ExpertsPro CRM account for this email. Ask your CRM admin to send you an invite link.',
++        });
++      }
++
+       setSignInUpMode(
+         data?.checkUserExists.exists
+           ? SignInUpMode.SignIn
+@@ -110,6 +124,9 @@ export const useSignInUp = (form: UseFormReturn<Form>) => {
+     checkUserExistsQuery,
+     setSignInUpMode,
+     setSignInUpStep,
++    isInviteMode,
++    workspaceInviteHash,
++    workspacePersonalInviteToken,
+     errorMsgUserAlreadyExist,
+   ]);
+ 
 diff --git a/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx b/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
 index 640ad9bb..9026aec2 100644
 --- a/packages/twenty-front/src/modules/navigation/components/NavigationDrawerOtherSection.tsx
@@ -311,11 +346,41 @@ index 640ad9bb..9026aec2 100644
        </AnimatedExpandableContainer>
      </NavigationDrawerSection>
    );
+diff --git a/packages/twenty-front/src/modules/navigation/hooks/useDefaultHomePagePath.ts b/packages/twenty-front/src/modules/navigation/hooks/useDefaultHomePagePath.ts
+index 516d226c..17561256 100644
+--- a/packages/twenty-front/src/modules/navigation/hooks/useDefaultHomePagePath.ts
++++ b/packages/twenty-front/src/modules/navigation/hooks/useDefaultHomePagePath.ts
+@@ -33,7 +33,14 @@ export const useDefaultHomePagePath = () => {
+         objectPermissionsByObjectMetadataId,
+       )
+         .filter((item) => !item.isSystem)
+-        .sort((a, b) => a.nameSingular.localeCompare(b.nameSingular)),
++        // ExpertsPro build: Leads is the home page; the rest stay alphabetical.
++        .sort((a, b) =>
++          a.nameSingular === 'lead'
++            ? -1
++            : b.nameSingular === 'lead'
++              ? 1
++              : a.nameSingular.localeCompare(b.nameSingular),
++        ),
+     [activeObjectMetadataItems, objectPermissionsByObjectMetadataId],
+   );
+ 
 diff --git a/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx b/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx
-index 791dcd2a..e833f3fa 100644
+index 791dcd2a..5b5d7406 100644
 --- a/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx
 +++ b/packages/twenty-front/src/modules/settings/hooks/useSettingsNavigationItems.tsx
-@@ -212,6 +212,8 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
+@@ -196,7 +196,8 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
+           label: t`Community`,
+           path: SettingsPath.Community,
+           Icon: IconUsers,
+-          isHidden: !permissionMap[PermissionFlagType.WORKSPACE],
++          // ExpertsPro build: Twenty's community links aren't relevant here.
++          isHidden: true,
+         },
+         {
+           label: t`Support`,
+@@ -212,6 +213,8 @@ const useSettingsNavigationItems = (): SettingsNavigationSection[] => {
                '_blank',
              ),
            Icon: IconHelpCircle,
@@ -754,6 +819,47 @@ index de9ed6e9..97b8d717 100644
 @@ -1 +1 @@
 -export const DEFAULT_WORKSPACE_NAME = 'Twenty';
 +export const DEFAULT_WORKSPACE_NAME = 'ExpertsPro';
+diff --git a/packages/twenty-front/src/pages/not-found/NotFound.tsx b/packages/twenty-front/src/pages/not-found/NotFound.tsx
+index 1eccfa5f..7fecbb57 100644
+--- a/packages/twenty-front/src/pages/not-found/NotFound.tsx
++++ b/packages/twenty-front/src/pages/not-found/NotFound.tsx
+@@ -1,11 +1,5 @@
+ import { Trans, useLingui } from '@lingui/react/macro';
+-import { lazy, Suspense } from 'react';
+ 
+-const BackgroundMockPage = lazy(() =>
+-  import('@/sign-in-background-mock/components/BackgroundMockPage').then(
+-    (module) => ({ default: module.BackgroundMockPage }),
+-  ),
+-);
+ import { AppPath } from 'twenty-shared/types';
+ 
+ import { RootStackingContextZIndices } from '@/ui/layout/constants/RootStackingContextZIndices';
+@@ -41,6 +35,13 @@ const StyledButtonContainer = styled.div`
+   width: 200px;
+ `;
+ 
++// ExpertsPro build: plain brand background instead of Twenty's mock CRM screenshot.
++const StyledBrandBackground = styled.div`
++  background: radial-gradient(circle at 20% 15%, rgba(0, 117, 255, 0.3), transparent 45%), #0b1220;
++  inset: 0;
++  position: fixed;
++`;
++
+ export const NotFound = () => {
+   const { t } = useLingui();
+ 
+@@ -68,9 +69,7 @@ export const NotFound = () => {
+           </StyledButtonContainer>
+         </AnimatedPlaceholderErrorContainer>
+       </StyledBackDrop>
+-      <Suspense fallback={null}>
+-        <BackgroundMockPage />
+-      </Suspense>
++      <StyledBrandBackground />
+     </>
+   );
+ };
 diff --git a/packages/twenty-front/src/utils/title-utils.ts b/packages/twenty-front/src/utils/title-utils.ts
 index 61881694..f8494195 100644
 --- a/packages/twenty-front/src/utils/title-utils.ts

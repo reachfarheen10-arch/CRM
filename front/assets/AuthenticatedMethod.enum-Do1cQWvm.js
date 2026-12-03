@@ -1,0 +1,1 @@
+import{gM as a}from"./index-BoTd0sqO.js";const O=a({key:"lastAuthenticatedMethodState",defaultValue:null,useLocalStorage:!0});var S=(function(t){return t.EMAIL="EMAIL",t.GOOGLE="GOOGLE",t.MICROSOFT="MICROSOFT",t.SSO="SSO",t})({});export{S as A,O as l};

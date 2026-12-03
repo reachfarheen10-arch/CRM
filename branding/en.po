@@ -14710,7 +14710,7 @@ msgstr "Sign in"
 #. js-lingui-id: Vt3mQ2
 #: src/utils/title-utils.ts
 msgid "Sign in or Create an account"
-msgstr "Sign in or Create an account"
+msgstr "Sign in"
 
 #. js-lingui-id: e+RpCP
 #: src/modules/auth/sign-in-up/components/internal/SignInUpWithCredentials.tsx
