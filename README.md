@@ -1,6 +1,6 @@
 # ExpertsPro CRM
 
-Internal CRM for the ExpertsPro team, built on [Twenty](https://github.com/twentyhq/twenty) (open source, AGPL-3.0), rebranded and hosted on Railway.
+One CRM for the whole group (**ExpertsPro, SignSleek, Stadium 365, KodoWorks**), built on [Twenty](https://github.com/twentyhq/twenty) (open source, AGPL-3.0), rebranded and hosted on Railway.
 
 ## What's in this repo
 
@@ -27,10 +27,11 @@ Every push to `main` redeploys `crm` and `worker` automatically.
 ## Day-to-day
 
 - **Sign in:** https://expertspro-crm.up.railway.app
+- **Website forms connected:** expertspro.io contact form, AI readiness assessment, signsleek.com contact form. See [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md).
 - **Public enquiry form:** https://expertspro-crm.up.railway.app/enquiry.html (add `?source=instagram` etc., see [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md))
 - **Sales flow:** a lead arrives (status *New*, plus a "Contact new lead" task) → work it (Contacted → Qualified) → click **Convert lead to deal** on the lead → move the deal through Discovery call → Proposal sent → Negotiation → Won/Lost on the Deals board.
 - **Dashboard:** Dashboards → *Sales overview* (leads by source/status, pipeline by stage, weekly leads).
-- **Add a teammate:** Settings → Members → copy the invite link and send it (email sending is not configured yet).
+- **Add a teammate:** Settings → Members → copy the invite link and send it (or turn on email: [docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)).
 - **Workspace logo/name:** Settings → General.
 - **Backups:** Railway → Postgres service → Backups (keep a daily schedule on).
 

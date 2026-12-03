@@ -1,52 +1,77 @@
-# Getting leads into the CRM automatically
+# How leads get into the CRM
 
-Every enquiry becomes a **Lead** (status *New*), and a task **"Contact new lead: …"** is created for the team and linked to it. This is the workflow **"Lead capture (website & social)"** in the CRM (Workflows menu).
+Every enquiry from every brand becomes a **Lead** (status *New*) plus a follow-up **task** ("New SignSleek lead: Jane Doe") linked to it. The lead records the brand, which form it came from, the channel, and full marketing attribution.
 
-## 1. Ready-made enquiry form (no setup needed)
+## Brands
 
-https://expertspro-crm.up.railway.app/enquiry.html
-
-Add `?source=` so you know where each lead came from:
-
-| Where you post the link | Link to use |
+| Brand | Code |
 |---|---|
-| Website "Contact us" button | `…/enquiry.html?source=website` |
-| Instagram bio / stories | `…/enquiry.html?source=instagram` |
-| Facebook page / posts | `…/enquiry.html?source=facebook` |
-| LinkedIn | `…/enquiry.html?source=linkedin` |
-| WhatsApp status / replies | `…/enquiry.html?source=whatsapp` |
-| Google Ads landing | `…/enquiry.html?source=google_ads&campaign=your-campaign` |
+| ExpertsPro | `EXPERTSPRO` |
+| SignSleek | `SIGNSLEEK` |
+| Stadium 365 | `STADIUM_365` |
+| KodoWorks | `KODOWORKS` |
 
-`campaign=` (or `utm_campaign=`) is saved on the lead too.
+## Connected sources (live)
 
-## 2. Your own website form (for a developer)
+| Where | How | CRM automation |
+|---|---|---|
+| expertspro.io/contact | Website server forwards after saving (`src/lib/crm.server.ts` in the ExpertsPro Lovable project) | **Website leads (all brands)** |
+| expertspro.io/ai-readiness-assessment | Same, with score and maturity level | **Website leads (all brands)** |
+| signsleek.com/contact | Website server forwards after saving (`src/lib/crm.server.ts` in the SignSleek Lovable project) | **Website leads (all brands)** |
+| expertspro-crm.up.railway.app/enquiry.html | Public enquiry page for social links, posts from the browser | **Enquiry link leads (public)** |
 
-Send a `POST` with a JSON body to:
+The websites still save to their own Supabase databases and still send their own emails. The CRM hand-off runs after a successful save, times out after 5 seconds, and can never fail a submission.
 
-```
-https://expertspro-crm.up.railway.app/webhooks/workflows/6d545b9e-e18f-410a-80c1-9fd071c4bb4c/43e1295a-2bf9-4b1c-a789-e48ddfe03363
-```
+### Website webhook (server-side only, keep private)
+
+The address is deliberately not written here. An admin can copy it from the CRM: open **Workflows**, then **Website leads (all brands)**, then click the trigger to see the webhook URL. The live websites keep it in their server-only `src/lib/crm.server.ts`. Only call it from server code. Never put it in browser JavaScript or a public repo.
 
 ```json
 {
-  "name": "Jane Doe",
-  "email": "jane@example.com",
-  "phone": "+919876543210",
-  "company": "Acme Ltd",
-  "interest": "SEO",
-  "message": "Free text",
-  "source": "WEBSITE",
-  "campaign": "diwali-offer",
-  "page": "https://expertspro.io/contact"
+  "brand": "EXPERTSPRO", "brand_name": "ExpertsPro",
+  "form": "CONTACT_FORM",
+  "source": "LINKEDIN",
+  "name": "Jane Doe", "email": "jane@acme.com", "phone": "+15125550100", "company": "Acme Inc",
+  "role": "VP / Director", "team_size": "51-200", "interest": "ServiceNow", "message": "…",
+  "score": 72, "level": "Scaling",
+  "ref": "website submission id",
+  "utm_source": "linkedin", "utm_medium": "paid", "utm_campaign": "q1", "utm_content": "carousel / term",
+  "ad_click": "LinkedIn", "referrer": "https://…", "landing_page": "https://…", "submit_page": "https://…",
+  "first_touch": "linkedin / paid - 2026-11-30"
 }
 ```
 
-Only `name` and `email` are needed. `source` must be one of `WEBSITE, INSTAGRAM, FACEBOOK, LINKEDIN, WHATSAPP, GOOGLE_ADS, REFERRAL, EVENT, OTHER` (missing = `OTHER`). Browsers can call it directly (CORS is open). Include the country code in phone numbers.
+Only `name` and `email` are required. Allowed values:
 
-## 3. Facebook / Instagram Lead Ads, Google Ads lead forms
+- `form`: `CONTACT_FORM`, `AI_ASSESSMENT`, `DEMO_REQUEST`, `ENQUIRY_LINK`, `MANUAL`
+- `source`: `WEBSITE`, `SEARCH`, `GOOGLE_ADS`, `LINKEDIN`, `INSTAGRAM`, `FACEBOOK`, `WHATSAPP`, `EMAIL`, `REFERRAL`, `EVENT`, `DIRECT`, `OTHER`
 
-Use Zapier or Make: trigger **"New lead" in Facebook Lead Ads** (or Google Ads), action **Webhooks → POST** to the URL above, mapping the fields to the JSON keys and setting `source` to `FACEBOOK` / `INSTAGRAM` / `GOOGLE_ADS`.
+### Channel rules (same on every site)
 
-## Changing who gets the follow-up task
+Explicit UTM source first, then ad-click IDs (gclid → Google Ads, li_fat_id → LinkedIn, fbclid → Facebook), then the referrer (Google/Bing → Organic search). No referrer → Direct.
 
-Open **Workflows → Lead capture (website & social) → Create follow-up task**, change *Assignee*, then **Activate** the new version. The URL stays the same.
+## Enquiry link for social media
+
+`https://expertspro-crm.up.railway.app/enquiry.html`. It accepts personal emails, unlike the website, which requires a work email.
+
+| Post it on | Link |
+|---|---|
+| Instagram bio | `…/enquiry.html?source=instagram&utm_campaign=bio` |
+| LinkedIn | `…/enquiry.html?source=linkedin` |
+| WhatsApp | `…/enquiry.html?source=whatsapp` |
+| For SignSleek | add `&brand=signsleek` |
+
+## Adding Stadium 365 or KodoWorks
+
+Copy `src/lib/crm.server.ts` from the SignSleek Lovable project into that site, change `brand` / `brand_name`, and call it after the form saves. Their leads appear under **Stadium 365 leads** / **KodoWorks leads** automatically.
+
+## Converting a lead
+
+Open the lead and click **Convert lead to deal**. This:
+
+1. creates the contact, with the role copied into the job title,
+2. creates the deal, carrying over brand, service and source,
+3. creates the company, if the lead has one, and links it to both,
+4. marks the lead *Converted*.
+
+Clicking it twice does nothing the second time.

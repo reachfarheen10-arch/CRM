@@ -223,6 +223,7 @@
         if (s.indexOf('whatsapp') > -1 || s === 'wa') return 'WHATSAPP';
         if (s.indexOf('google') > -1 && /cpc|paid|ppc|ads/.test(medium + s)) return 'GOOGLE_ADS';
         if (params.get('gclid')) return 'GOOGLE_ADS';
+        if (/google|bing|duckduckgo|yahoo|ecosia/.test(s) && /organic|seo/.test(medium)) return 'SEARCH';
         if (/email|newsletter|mail/.test(s + medium)) return 'EMAIL';
         if (/referral|partner/.test(s + medium)) return 'REFERRAL';
         if (/event|conference|webinar/.test(s + medium)) return 'EVENT';
