@@ -79,7 +79,10 @@ function guard(req, res) {
     }
     if (path.includes(PUBLIC_ENQUIRY_WORKFLOW)) {
       console.log('[edge-guard] public enquiry from ' + ip + ' (x-real-ip=' + (req.headers['x-real-ip'] || '-') + ', xff=' + (req.headers['x-forwarded-for'] || '-') + ')');
-      if (overLimit('pub-min:' + ip, 5, 60000) || overLimit('pub-hour:' + ip, 20, 3600000)) {
+      // Per address, and per address block (/24 or /48) to catch rotating addresses.
+      const block = ip.includes(':') ? ip.split(':').slice(0, 3).join(':') : ip.split('.').slice(0, 3).join('.');
+      if (overLimit('pub-min:' + ip, 5, 60000) || overLimit('pub-hour:' + ip, 20, 3600000) ||
+          overLimit('pub-blk-min:' + block, 15, 60000) || overLimit('pub-blk-hour:' + block, 60, 3600000)) {
         refuse(res, 429, 'Too many requests, please try again later', 60);
         return true;
       }
