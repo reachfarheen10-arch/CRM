@@ -78,6 +78,7 @@ function guard(req, res) {
       return true;
     }
     if (path.includes(PUBLIC_ENQUIRY_WORKFLOW)) {
+      console.log('[edge-guard] public enquiry from ' + ip + ' (x-real-ip=' + (req.headers['x-real-ip'] || '-') + ', xff=' + (req.headers['x-forwarded-for'] || '-') + ')');
       if (overLimit('pub-min:' + ip, 5, 60000) || overLimit('pub-hour:' + ip, 20, 3600000)) {
         refuse(res, 429, 'Too many requests, please try again later', 60);
         return true;
