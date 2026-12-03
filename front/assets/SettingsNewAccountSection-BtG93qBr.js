@@ -1,0 +1,1 @@
+import{gd as t,gm as i,gn as r,gl as s}from"./index-__lNJZis.js";import{S as n}from"./SettingsAccountsListEmptyStateCard-BAdTiS_Y.js";const c=()=>t.jsxs(i,{children:[t.jsx(r,{title:s._({id:"Kcr9Fr"}),description:s._({id:"D8ATlr"})}),t.jsx(n,{})]});export{c as S};

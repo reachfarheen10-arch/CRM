@@ -1,1 +1,0 @@
-import{hx as t,gy as o,hy as s,gF as e}from"./index-FnCPOube.js";import{S as r}from"./SettingsNonCompositeFieldTypeConfigs-3c3V2gT0.js";const I=a=>{if(t(a)||a===o.RELATION)return r[a]?.label;if(s(a))return e[a]?.label};export{I as g};
