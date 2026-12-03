@@ -21,6 +21,7 @@ One CRM for the whole group (**ExpertsPro, SignSleek, Stadium 365, KodoWorks**),
 | **worker** | Background jobs: email/calendar sync, workflows, imports. Same build, different start command. |
 | **Postgres** | The database. All CRM data lives here, on a persistent volume. |
 | **Redis** | Queue and cache for the app and worker. |
+| **db-backup** | Nightly at 02:00 UTC: a full compressed `pg_dump` of the database onto its own volume, keeping 14 days. |
 
 The CRM lives at **https://crm.expertspro.io** (custom domain on the `crm` service, HTTPS by Railway). The old `expertspro-crm.up.railway.app` address keeps working; the websites deliver leads to it, so leave it in place.
 
@@ -29,11 +30,12 @@ The CRM lives at **https://crm.expertspro.io** (custom domain on the `crm` servi
 - **Sign in:** https://crm.expertspro.io
 - **Website forms connected:** expertspro.io contact form, AI readiness assessment, signsleek.com contact form. See [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md).
 - **Public enquiry form:** https://crm.expertspro.io/enquiry.html (add `?source=instagram` etc., see [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md))
-- **Sales flow:** a lead arrives (status *New*, plus a "Contact new lead" task) → work it (Contacted → Qualified) → click **Convert lead to deal** on the lead → move the deal through Discovery call → Proposal sent → Negotiation → Won/Lost on the Deals board.
+- **Sales flow:** a lead arrives (status *New*, an owner, and a "New <Brand> lead" task) → work it (Contacted → Qualified) → open the lead and click **Convert lead to deal** (shown only for a single, not-yet-converted lead; it reuses an existing contact with the same email) → move the deal through Discovery call → Proposal sent → Negotiation → Won/Lost on the Deals board.
+- **Views:** *My leads* (yours only), *New - to contact*, *Leads board*, one view per brand. New leads are owned by the admin until per-brand owners are set in the two lead-capture workflows.
 - **Dashboard:** Dashboards → *Sales overview* (leads by source/status, pipeline by stage, weekly leads).
-- **Add a teammate:** Settings → Members → copy the invite link and send it (or turn on email: [docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)).
+- **Add a teammate:** Settings → Members → copy the invite link and send it (or turn on email: [docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)). Sign-in is invite-only: an unknown email is told to ask for an invite. Once everyone has joined, turn the public invite link off.
 - **Workspace logo/name:** Settings → General.
-- **Backups:** Railway → Postgres service → Backups (keep a daily schedule on).
+- **Backups:** the `db-backup` service dumps the database nightly (14 days kept). To restore: download the latest `.sql.gz` from its volume and `gunzip -c file | psql "$DATABASE_URL"` into a fresh database. Railway's own volume backups need the Pro plan; worth turning on when you upgrade.
 
 ### Railway deploys
 
