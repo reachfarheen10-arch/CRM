@@ -24,5 +24,5 @@ The branded web app in `front/` and the server image in the `Dockerfile` must be
 
    The build needs roughly 12 GB of RAM.
 
-6. Replace `front/` in this repo with `packages/twenty-front/build/`, set `TWENTY_VERSION` in the `Dockerfile` to the new tag, commit and push. Railway redeploys, and the server runs its database upgrade on start.
+6. Replace `front/` in this repo with `packages/twenty-front/build/`, copy `branding/enquiry.html` back to `front/enquiry.html`, set `TWENTY_VERSION` in the `Dockerfile` to the new tag, commit and push. Railway redeploys, and the server runs its database upgrade on start.
 7. Check the deploy logs for "Successfully migrated DB!", then sign in and spot-check Leads, Opportunities and a workflow.

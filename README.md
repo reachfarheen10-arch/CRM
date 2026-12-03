@@ -10,7 +10,8 @@ Internal CRM for the ExpertsPro team, built on [Twenty](https://github.com/twent
 | `Dockerfile` | Takes the official Twenty server image (same version), swaps in `front/`, and rebrands the emails. |
 | `railway.json` | Tells Railway to build with the Dockerfile and how to check the app is healthy. |
 | `branding/` | The source code changes applied to Twenty, as a patch, plus our logo files. Used when upgrading. |
-| `docs/` | How things are set up and how to upgrade. |
+| `docs/` | How things are set up, how leads come in ([LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md)) and how to upgrade. |
+| `front/enquiry.html` | The public ExpertsPro enquiry form; submissions become Leads. |
 
 ## How it runs (Railway project "ExpertsPro CRM")
 
