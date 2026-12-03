@@ -22,13 +22,13 @@ One CRM for the whole group (**ExpertsPro, SignSleek, Stadium 365, KodoWorks**),
 | **Postgres** | The database. All CRM data lives here, on a persistent volume. |
 | **Redis** | Queue and cache for the app and worker. |
 
-Every push to `main` redeploys `crm` and `worker` automatically.
+The CRM lives at **https://crm.expertspro.io** (custom domain on the `crm` service, HTTPS by Railway). The old `expertspro-crm.up.railway.app` address keeps working; the websites deliver leads to it, so leave it in place.
 
 ## Day-to-day
 
-- **Sign in:** https://expertspro-crm.up.railway.app
+- **Sign in:** https://crm.expertspro.io
 - **Website forms connected:** expertspro.io contact form, AI readiness assessment, signsleek.com contact form. See [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md).
-- **Public enquiry form:** https://expertspro-crm.up.railway.app/enquiry.html (add `?source=instagram` etc., see [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md))
+- **Public enquiry form:** https://crm.expertspro.io/enquiry.html (add `?source=instagram` etc., see [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md))
 - **Sales flow:** a lead arrives (status *New*, plus a "Contact new lead" task) → work it (Contacted → Qualified) → click **Convert lead to deal** on the lead → move the deal through Discovery call → Proposal sent → Negotiation → Won/Lost on the Deals board.
 - **Dashboard:** Dashboards → *Sales overview* (leads by source/status, pipeline by stage, weekly leads).
 - **Add a teammate:** Settings → Members → copy the invite link and send it (or turn on email: [docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)).

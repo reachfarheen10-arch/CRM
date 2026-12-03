@@ -18,7 +18,7 @@ Every enquiry from every brand becomes a **Lead** (status *New*) plus a follow-u
 | expertspro.io/contact | Website server forwards after saving (`src/lib/crm.server.ts` in the ExpertsPro Lovable project) | **Website leads (all brands)** |
 | expertspro.io/ai-readiness-assessment | Same, with score and maturity level | **Website leads (all brands)** |
 | signsleek.com/contact | Website server forwards after saving (`src/lib/crm.server.ts` in the SignSleek Lovable project) | **Website leads (all brands)** |
-| expertspro-crm.up.railway.app/enquiry.html | Public enquiry page for social links, posts from the browser | **Enquiry link leads (public)** |
+| crm.expertspro.io/enquiry.html | Public enquiry page for social links, posts from the browser | **Enquiry link leads (public)** |
 
 The websites still save to their own Supabase databases and still send their own emails. The CRM hand-off runs after a successful save, times out after 5 seconds, and can never fail a submission.
 
@@ -52,7 +52,7 @@ Explicit UTM source first, then ad-click IDs (gclid â†’ Google Ads, li_fat_id â†
 
 ## Enquiry link for social media
 
-`https://expertspro-crm.up.railway.app/enquiry.html`. It accepts personal emails, unlike the website, which requires a work email.
+`https://crm.expertspro.io/enquiry.html`. It accepts personal emails, unlike the website, which requires a work email.
 
 | Post it on | Link |
 |---|---|
