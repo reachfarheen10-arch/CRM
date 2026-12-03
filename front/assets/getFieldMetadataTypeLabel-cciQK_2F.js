@@ -1,0 +1,1 @@
+import{hx as t,gy as o,hy as s,gF as e}from"./index-DLTTkkIG.js";import{S as r}from"./SettingsNonCompositeFieldTypeConfigs-B603I-dL.js";const I=a=>{if(t(a)||a===o.RELATION)return r[a]?.label;if(s(a))return e[a]?.label};export{I as g};

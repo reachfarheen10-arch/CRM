@@ -1,1 +1,0 @@
-import{gl as e,hw as r}from"./index-gPsczmTJ.js";const t=a=>{switch(a){case r.UP_TO_DATE:return{color:"green",label:e._({id:"j5CWO4"})};case r.BEHIND:return{color:"orange",label:e._({id:"+MqoSu"})};case r.FAILED:return{color:"red",label:e._({id:"7Bj3x9"})};default:return{color:"gray",label:e._({id:"Ef7StM"})}}};export{t as g};

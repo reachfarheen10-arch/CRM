@@ -26,9 +26,17 @@ Every push to `main` redeploys `crm` and `worker` automatically.
 
 ## Day-to-day
 
-- **Add a teammate:** Settings → Members → Invite (copy the invite link if email isn't set up).
-- **Change workspace logo/name:** Settings → General.
-- **Backups:** Railway → Postgres service → Backups (enable a daily schedule).
+- **Sign in:** https://expertspro-crm.up.railway.app
+- **Public enquiry form:** https://expertspro-crm.up.railway.app/enquiry.html (add `?source=instagram` etc., see [docs/LEAD-CAPTURE.md](docs/LEAD-CAPTURE.md))
+- **Sales flow:** a lead arrives (status *New*, plus a "Contact new lead" task) → work it (Contacted → Qualified) → click **Convert lead to deal** on the lead → move the deal through Discovery call → Proposal sent → Negotiation → Won/Lost on the Deals board.
+- **Dashboard:** Dashboards → *Sales overview* (leads by source/status, pipeline by stage, weekly leads).
+- **Add a teammate:** Settings → Members → copy the invite link and send it (email sending is not configured yet).
+- **Workspace logo/name:** Settings → General.
+- **Backups:** Railway → Postgres service → Backups (keep a daily schedule on).
+
+### Railway deploys
+
+Pushing to `main` does not redeploy by itself yet (Railway's GitHub app isn't connected to this repo). Redeploy from Railway → service → Deployments → Deploy latest, or connect the repo under the service's Settings → Source.
 
 ## Upgrading Twenty
 

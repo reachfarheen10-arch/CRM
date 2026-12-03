@@ -91,18 +91,37 @@ index 9ec5093f..72d7af21 100644
        <StyledLinkIconContainer aria-hidden>
          <IconRefresh size={theme.icon.size.md} stroke={theme.icon.stroke.lg} />
 diff --git a/packages/twenty-front/src/modules/auth/components/Logo.tsx b/packages/twenty-front/src/modules/auth/components/Logo.tsx
-index 0a4dc099..fdda542a 100644
+index 0a4dc099..25469ed4 100644
 --- a/packages/twenty-front/src/modules/auth/components/Logo.tsx
 +++ b/packages/twenty-front/src/modules/auth/components/Logo.tsx
-@@ -57,7 +57,7 @@ export const Logo = ({
+@@ -57,14 +57,24 @@ export const Logo = ({
    onClick,
  }: LogoProps) => {
    const { redirectToDefaultDomain } = useRedirectToDefaultDomain();
 -  const defaultPrimaryLogoUrl = `${window.location.origin}/images/icons/android/android-launchericon-192-192.png`;
 +  const defaultPrimaryLogoUrl = `${window.location.origin}/images/brand/expertspro-icon.png`;
++
++  // Single-company deployment: the workspace logo is the brand, so show it
++  // on its own instead of as a badge on top of the platform logo.
++  const isWorkspaceLogoPromoted =
++    !isDefined(primaryLogo) && isNonEmptyString(secondaryLogo);
  
    const primaryLogoUrl = getImageAbsoluteURI({
-     imageUrl: primaryLogo ?? defaultPrimaryLogoUrl,
+-    imageUrl: primaryLogo ?? defaultPrimaryLogoUrl,
++    imageUrl:
++      primaryLogo ??
++      (isWorkspaceLogoPromoted
++        ? (secondaryLogo ?? defaultPrimaryLogoUrl)
++        : defaultPrimaryLogoUrl),
+     baseUrl: REACT_APP_SERVER_BASE_URL,
+   });
+ 
+-  const secondaryLogoUrl = isNonEmptyString(secondaryLogo)
++  const secondaryLogoUrl =
++    !isWorkspaceLogoPromoted && isNonEmptyString(secondaryLogo)
+     ? getImageAbsoluteURI({
+         imageUrl: secondaryLogo,
+         baseUrl: REACT_APP_SERVER_BASE_URL,
 diff --git a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx b/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
 index d65c17f9..5c3c78c3 100644
 --- a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
