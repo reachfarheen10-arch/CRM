@@ -91,7 +91,7 @@ index 9ec5093f..72d7af21 100644
        <StyledLinkIconContainer aria-hidden>
          <IconRefresh size={theme.icon.size.md} stroke={theme.icon.stroke.lg} />
 diff --git a/packages/twenty-front/src/modules/auth/components/Logo.tsx b/packages/twenty-front/src/modules/auth/components/Logo.tsx
-index 0a4dc099..25469ed4 100644
+index 0a4dc099..9089b4ec 100644
 --- a/packages/twenty-front/src/modules/auth/components/Logo.tsx
 +++ b/packages/twenty-front/src/modules/auth/components/Logo.tsx
 @@ -57,14 +57,24 @@ export const Logo = ({
@@ -122,6 +122,14 @@ index 0a4dc099..25469ed4 100644
      ? getImageAbsoluteURI({
          imageUrl: secondaryLogo,
          baseUrl: REACT_APP_SERVER_BASE_URL,
+@@ -94,6 +104,7 @@ export const Logo = ({
+           <StyledSecondaryLogo src={secondaryLogoUrl} />
+         </StyledSecondaryLogoContainer>
+       ) : (
++        !isWorkspaceLogoPromoted &&
+         isDefined(placeholder) && (
+           <StyledSecondaryLogoContainer>
+             <Avatar
 diff --git a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx b/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx
 index d65c17f9..5c3c78c3 100644
 --- a/packages/twenty-front/src/modules/auth/sign-in-up/components/FooterNote.tsx

@@ -1,1 +1,0 @@
-import{hE as r,gd as s,hD as t}from"./index-DLTTkkIG.js";const i=({id:e,dragIndex:a,menuItemContent:d})=>{const{ref:o}=r({id:e,data:{sourceDroppableId:t,sourceIndex:a},disabled:!1,feedback:"clone"});return s.jsx("div",{ref:o,children:d})};export{i as CommandMenuItemWithAddToNavigationDragDndKit};
