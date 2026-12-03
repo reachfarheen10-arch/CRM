@@ -1,8 +1,8 @@
 diff --git a/packages/twenty-front/index.html b/packages/twenty-front/index.html
-index dd8a6b77..001e1d86 100644
+index dd8a6b77..15a89ae2 100644
 --- a/packages/twenty-front/index.html
 +++ b/packages/twenty-front/index.html
-@@ -12,22 +12,22 @@
+@@ -12,32 +12,32 @@
      <link rel="apple-touch-icon" href="/images/icons/ios/192.png" />
      <link rel="manifest" href="/manifest.json" />
  
@@ -33,8 +33,11 @@ index dd8a6b77..001e1d86 100644
      <link
        rel="stylesheet"
        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-@@ -37,7 +37,7 @@
-       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&display=swap"
+     />
+     <link
+       rel="stylesheet"
+-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&display=swap"
++      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&display=swap"
      />
  
 -    <title>Twenty</title>
@@ -273,10 +276,16 @@ index 640ad9bb..dcc9fb81 100644
      </NavigationDrawerSection>
    );
 diff --git a/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx b/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
-index f27e452f..530d61e1 100644
+index f27e452f..15dc480c 100644
 --- a/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
 +++ b/packages/twenty-front/src/modules/ui/layout/page/components/DefaultLayout.tsx
-@@ -9,14 +9,7 @@ import { LayoutCustomizationBar } from '@/layout-customization/components/Layout
+@@ -1,4 +1,5 @@
+ import { AuthModal } from '@/auth/components/AuthModal';
++import { BrandSignInHero } from '@/ui/layout/page/components/BrandSignInHero';
+ import { AppErrorBoundary } from '@/error-handler/components/AppErrorBoundary';
+ import { AppFullScreenErrorFallback } from '@/error-handler/components/AppFullScreenErrorFallback';
+ import { AppPageErrorFallback } from '@/error-handler/components/AppPageErrorFallback';
+@@ -9,14 +10,7 @@ import { LayoutCustomizationBar } from '@/layout-customization/components/Layout
  import { AppNavigationDrawer } from '@/navigation/components/AppNavigationDrawer';
  import { MobileNavigationBar } from '@/navigation/components/MobileNavigationBar';
  import { PageDragDropProvider } from '@/navigation-menu-item/display/dnd/providers/PageDragDropProvider';
@@ -291,28 +300,7 @@ index f27e452f..530d61e1 100644
  import { useShowFullscreen } from '@/ui/layout/fullscreen/hooks/useShowFullscreen';
  import { useShowAuthModal } from '@/ui/layout/hooks/useShowAuthModal';
  import { useIsMobile } from '@/ui/utilities/responsive/hooks/useIsMobile';
-@@ -24,6 +17,20 @@ import { styled } from '@linaria/react';
- import { AnimatePresence, LayoutGroup } from 'framer-motion';
- import { Outlet } from 'react-router-dom';
- import { themeCssVariables } from 'twenty-ui/theme-constants';
-+// ExpertsPro sign-in backdrop: replaces Twenty's mock CRM screenshot.
-+const StyledBrandBackdrop = styled.div`
-+  background-color: #0b1220;
-+  background-image:
-+    radial-gradient(circle at 20% 15%, rgba(0, 117, 255, 0.35), transparent 45%),
-+    radial-gradient(circle at 85% 80%, rgba(34, 199, 214, 0.18), transparent 40%),
-+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-+  background-size: auto, auto, 48px 48px, 48px 48px;
-+  flex: 1;
-+  min-height: 100vh;
-+  width: 100%;
-+`;
-+
- const StyledLayout = styled.div`
-   background: ${themeCssVariables.background.noisy};
-   display: flex;
-@@ -73,22 +80,14 @@ export const DefaultLayout = () => {
+@@ -73,22 +67,14 @@ export const DefaultLayout = () => {
              <StyledPageContainer>
                <PageDragDropProvider>
                  {!showAuthModal && <KeyboardShortcutMenu />}
@@ -333,7 +321,7 @@ index f27e452f..530d61e1 100644
 -                        <BackgroundMockPage />
 -                      </Suspense>
 -                    </StyledMainContainer>
-+                    <StyledBrandBackdrop />
++                    <BrandSignInHero />
                      <AnimatePresence mode="wait">
                        <LayoutGroup>
                          <AuthModal>

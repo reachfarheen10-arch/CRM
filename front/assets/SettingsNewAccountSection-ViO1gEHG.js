@@ -1,1 +1,0 @@
-import{gd as t,gm as i,gn as r,gl as s}from"./index-2JpuNssy.js";import{S as n}from"./SettingsAccountsListEmptyStateCard-BtgOEcY8.js";const c=()=>t.jsxs(i,{children:[t.jsx(r,{title:s._({id:"Kcr9Fr"}),description:s._({id:"D8ATlr"})}),t.jsx(n,{})]});export{c as S};

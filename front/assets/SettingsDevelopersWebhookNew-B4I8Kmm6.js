@@ -1,0 +1,1 @@
+import{gd as o}from"./index-CeWG3IpC.js";import{S as e,W as r}from"./SettingsDevelopersWebhookForm-ChMvXpJx.js";import"./index.esm-BcuWov0e.js";import"./zod-DQ3ut05A.js";import"./SettingsDatabaseEventsForm--4ThG_DR.js";const n=()=>o.jsx(e,{mode:r.Create});export{n as SettingsDevelopersWebhookNew};
