@@ -56,8 +56,9 @@ RUN set -e; \
     find /app/packages/twenty-emails/dist -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | \
       xargs -0 sed -i -e 's|"Github"|"Services"|g' -e 's|"User guide"|"Open CRM"|g' -e 's|"Developers"|"Contact"|g'; \
     # Fail the build if any Twenty link or footer text survived (a silent sed miss).
-    if grep -rlE --include='*.js' --include='*.mjs' --include='*.cjs' 'github\.com/twentyhq|docs\.twenty\.com|Public Benefit Corporation|https://twenty\.com/' /app/packages/twenty-emails/dist; then \
-      echo "Twenty branding left in emails, see files above" >&2; exit 1; \
-    fi
+    BAD="$(find /app/packages/twenty-emails/dist -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) \
+      -exec grep -lE 'github\.com/twentyhq|docs\.twenty\.com|Public Benefit Corporation|https://twenty\.com/' {} + || true)"; \
+    if [ -n "$BAD" ]; then echo "Twenty branding left in emails: $BAD" >&2; exit 1; fi; \
+    echo "email branding check passed"
 
 USER 1000
