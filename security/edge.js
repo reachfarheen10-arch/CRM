@@ -72,6 +72,18 @@ function helperEndpoint(req, res, path, ip) {
     sendJson(res, 200, { iso: at.toISOString(), date: at.toISOString().slice(0, 10), addHours: hours });
     return true;
   }
+  if (path === '/__edge/pattern' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (chunk) => { body += chunk; if (body.length > MAX_WEBHOOK_BYTES) req.destroy(); });
+    req.on('end', () => {
+      let name = '';
+      try { name = String(JSON.parse(body || '{}').name || ''); } catch (error) { name = ''; }
+      // Words joined by % so a case-insensitive search ignores spacing and punctuation differences.
+      const words = name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      sendJson(res, 200, { pattern: words.join('%') });
+    });
+    return true;
+  }
   if (path === '/__edge/match' && req.method === 'POST') {
     let body = '';
     let tooBig = false;
