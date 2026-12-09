@@ -1,0 +1,1 @@
+import{t as o}from"./isDefined-FM3yQ4TQ.js";import{t as l}from"./dist-DWL0ern5.js";import{t as n}from"./getApplicationDisplayName-DQ_piasI.js";var e=({applicationId:a,currentWorkspace:i})=>{const t=i?.installedApplications.find(p=>p.id===a);return o(t)?n({application:t,currentWorkspace:i}):l._({id:"IrC12v"})};export{e as t};

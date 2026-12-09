@@ -1,0 +1,1 @@
+import{t as e}from"./createAtomSelector-B50lliSU.js";import{o as a}from"./getObjectPermissionsForObject-CxkzUtxH.js";var p=e({key:"applicationsSelector",get:({get:t})=>t(a,"applications").current});export{p as t};

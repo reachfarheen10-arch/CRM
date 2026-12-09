@@ -1,0 +1,1 @@
+import{t as a}from"./useAtomStateValue-C-r9D9dQ.js";import{t as s}from"./currentWorkspaceState-BOx0ijHt.js";var n=e=>{const r=a(s);return e?!!r?.featureFlags?.find(t=>t.key===e)?.value:!1};export{n as t};

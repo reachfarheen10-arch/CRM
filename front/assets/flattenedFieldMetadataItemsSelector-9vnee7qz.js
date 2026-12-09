@@ -1,0 +1,1 @@
+import{r as a}from"./objectMetadataItemsSelector-AkvZtF8r.js";import{t as r}from"./createAtomSelector-B50lliSU.js";var d=r({key:"flattenedFieldMetadataItemsSelector",get:({get:e})=>e(a).flatMap(t=>t.fields)});export{d as t};

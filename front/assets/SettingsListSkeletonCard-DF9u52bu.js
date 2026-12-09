@@ -1,0 +1,1 @@
+import{t as o}from"./jsx-runtime-BReZaPw_.js";import{t as s}from"./dist-a3bb9WNX.js";import{s as t}from"./feedback-BbFLvKry-D-Zi1gFz.js";import{r as e}from"./useThemeColorScheme-IR2nHD5b-Do4iY-Ju.js";var r=o(),a=s("div")({name:"StyledSkeletonCard",class:"su8ous8",propsAsIs:!1}),l=()=>(0,r.jsx)(t.Root,{backgroundColor:e.background.secondary,render:(0,r.jsx)(a,{})});export{l as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./objectMetadataItemsSelector-AkvZtF8r.js";import{t as a}from"./useAtomStateValue-C-r9D9dQ.js";import{t as r}from"./getFieldMetadataItemById-BhdTO8e0.js";var d=t=>t.isActive!==!1,i=t=>r({fieldMetadataId:t,objectMetadataItems:a(e)});export{d as n,i as t};

@@ -1,0 +1,1 @@
+import{t}from"./isDefined-FM3yQ4TQ.js";import{t as i}from"./isDeeplyEqual-CIVAXVtL.js";var c=({draftRole:s,initialDraftRole:n,persistedRole:a})=>{const r=s.id!==a.id,e=t(n)&&i(s,n);return r||e?a:{...s,workspaceMembers:a.workspaceMembers,agents:a.agents,apiKeys:a.apiKeys}};export{c as t};

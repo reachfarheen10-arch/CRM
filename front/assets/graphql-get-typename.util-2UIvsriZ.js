@@ -1,0 +1,1 @@
+import{o}from"./rolldown-runtime-CfSZB2vO.js";import{t}from"./capitalize-B7GXOKKC.js";import{t as e}from"./lodash.camelcase-Cboyv66I.js";var s=o(e(),1),r=a=>t((0,s.default)(a)),c=a=>r(a),p=a=>`${r(a)}Connection`,v=a=>`${r(a)}Edge`,_=a=>`${r(a)}GroupByConnection`;export{r as a,c as i,p as n,v as r,_ as t};

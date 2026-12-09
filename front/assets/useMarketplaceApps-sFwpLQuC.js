@@ -1,0 +1,1 @@
+import{fn as n}from"./graphql-Bk6CDqrY.js";import{t as o}from"./useQuery-CZtEdkul.js";var i=()=>{const{data:a,loading:t,error:e,refetch:r}=o(n,{notifyOnNetworkStatusChange:!0});return{data:a?.findManyMarketplaceApps??[],isLoading:t,error:e,refetch:r}};export{i as t};

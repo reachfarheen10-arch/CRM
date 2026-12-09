@@ -1,0 +1,1 @@
+import{o}from"./rolldown-runtime-CfSZB2vO.js";import{t as r}from"./react-DlfctsU9.js";import{t as s}from"./isDefined-FM3yQ4TQ.js";import{n as a}from"./SettingsAccountsMessageFoldersCard-BwvJRguX.js";import{t as n}from"./useSetAtomState-BrTCGdNC.js";var c=o(r(),1),p=({messageChannel:t})=>{const e=n(a);return(0,c.useEffect)(()=>{s(t)&&e(t)},[t,e]),null};export{p as t};

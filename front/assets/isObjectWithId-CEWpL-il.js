@@ -1,0 +1,1 @@
+import{t as a}from"./isDefined-FM3yQ4TQ.js";import{t as i}from"./useObjectMetadataItem-Dg7c5xaU.js";import{p as r}from"./getRecordFromCache-Dld9GAPh.js";var s=({objectNameSingular:t})=>{const{objectMetadataItem:e}=i({objectNameSingular:t});return{labelIdentifierFieldMetadataItem:r(e)}},n=t=>a(t)&&typeof t=="object"&&"id"in t&&typeof t.id=="string";export{s as n,n as t};

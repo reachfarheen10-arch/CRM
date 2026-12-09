@@ -1,0 +1,1 @@
+var n=({items:t,sections:e})=>[...t.map(i=>({child:i,isSection:!1})),...e.map(i=>({child:i,isSection:!0}))].sort((i,o)=>i.child.position-o.child.position||Number(i.isSection)-Number(o.isSection)).map(({child:i})=>i);export{n as t};

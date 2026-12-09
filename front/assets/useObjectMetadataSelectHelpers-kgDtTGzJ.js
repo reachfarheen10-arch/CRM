@@ -1,0 +1,1 @@
+import{t as o}from"./provider-IdGqmRc6.js";import{t as c}from"./getObjectColorWithFallback-D51eh9mQ.js";var s=()=>{const{getIcon:e}=o();return{getSelectIconPropsFromObjectMetadataItem:t=>({Icon:e(t.icon),iconThemeColor:c(t)})}};export{s as t};

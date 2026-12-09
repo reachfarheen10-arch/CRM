@@ -1,0 +1,1 @@
+var r=["B","KB","MB","GB","TB"],n=({bytes:e,unitIndex:t})=>Number((e/1024**t).toFixed(t===0?0:1)),h=e=>{let t=Math.min(r.length-1,e>0?Math.floor(Math.log(e)/Math.log(1024)):0),a=t<r.length-1&&n({bytes:e,unitIndex:t})>=1024?t+1:t;return`${n({bytes:e,unitIndex:a})} ${r[a]}`};export{h as t};

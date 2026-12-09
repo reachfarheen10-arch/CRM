@@ -1,0 +1,1 @@
+import{t as o}from"./createAtomSelector-B50lliSU.js";import{o as e}from"./getObjectPermissionsForObject-CxkzUtxH.js";var a=o({key:"logicFunctionsSelector",get:({get:t})=>t(e,"logicFunctions").current});export{a as t};

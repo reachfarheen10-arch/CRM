@@ -1,0 +1,1 @@
+import{t as n}from"./isDateWithoutTime-TdHrUY-F.js";import{n as e}from"./formatDateISOStringToCustomUnicodeFormat-BcLmGs2_.js";import{t as i}from"./formatInTimeZone-CIAuVUtF.js";var s=({date:r,timeZone:m,dateFormat:t,localeCatalog:o})=>n(r)?e({date:r,dateFormat:t,localeCatalog:o}):i(new Date(r),m,t,{locale:o});export{s as t};

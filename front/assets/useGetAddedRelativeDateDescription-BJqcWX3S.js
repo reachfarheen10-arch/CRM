@@ -1,0 +1,1 @@
+import{i as o}from"./date-utils-CqoOKbJw.js";import{t as r}from"./useAtomStateValue-C-r9D9dQ.js";import{r as s}from"./dist-mxzO8mrt.js";import{t as d}from"./dateLocaleState-DAa4FGg8.js";var v=()=>{const{i18n:t,_:n}=s(),{localeCatalog:e}=r(d);return{getAddedRelativeDateDescription:a=>{const i=o(a,e);return t._({id:"vLO+NG",values:{beautifiedCreatedAt:i}})}}};export{v as t};

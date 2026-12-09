@@ -1,0 +1,1 @@
+import{p as e}from"./theme-BXGZ3KmA-DeFNk_d7.js";var o=[["path",{d:"M13 12v.01",key:"svg-0"}],["path",{d:"M3 21h18",key:"svg-1"}],["path",{d:"M5 21v-16a2 2 0 0 1 2 -2h6m4 10.5v7.5",key:"svg-2"}],["path",{d:"M21 7h-7m3 -3l-3 3l3 3",key:"svg-3"}]],r=e("outline","door-enter","DoorEnter",o);export{r as t};

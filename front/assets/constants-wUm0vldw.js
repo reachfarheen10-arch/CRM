@@ -1,0 +1,1 @@
+var a="https://scalar.cal.com/marc/30min",r="https://x.com/messages/compose?recipient_id=321010445",s={card:"scalar-explore-card",portals:"scalar-explore-sticker-portals",sdks:"scalar-explore-sticker-sdks",agent:"scalar-explore-sticker-agent"},e="data-scalar-explore-vt";export{r as i,s as n,e as r,a as t};

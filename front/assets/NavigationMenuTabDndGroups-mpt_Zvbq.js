@@ -1,0 +1,1 @@
+import{i as t}from"./useAtomStateValue-C-r9D9dQ.js";var r=t({key:"navigationMenuTabDropTargetKeyState",defaultValue:null}),o=({droppableId:a,index:e})=>`${a}:${e}`,i={TAB_BAR:"navigation-menu-tab-bar",MORE_MENU:"navigation-menu-tab-more-menu"};export{o as n,r,i as t};

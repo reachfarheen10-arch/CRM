@@ -1,0 +1,1 @@
+import{t as o}from"./getUrlSafely-O-GJXAML.js";import{t as s}from"./IconFrame-BlpPFcCM.js";import{t as i}from"./dist-DWL0ern5.js";var m=({origin:r,microphone:a,camera:t})=>{const e=o(r)?.host??r;return a&&t?i._({id:"kpTkNv",values:{host:e}}):t?i._({id:"6W7LRT",values:{host:e}}):i._({id:"k6BZVW",values:{host:e}})},u=r=>r.map(a=>({Icon:s,label:m(a)}));export{u as t};

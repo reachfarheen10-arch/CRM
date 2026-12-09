@@ -1,0 +1,1 @@
+import{t as e}from"./dist-DWL0ern5.js";import{t as i}from"./getSettingsFieldTypeConfig-BNfoyKVC.js";import{t as a}from"./isFieldTypeSupportedInSettings-vfZ4JINo.js";var s=t=>a(t)?e._(i(t).label):void 0;export{s as t};

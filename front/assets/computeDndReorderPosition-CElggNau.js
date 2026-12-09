@@ -1,0 +1,1 @@
+import{t as p}from"./getPositionBetween-CCMo5C6m.js";var h=({sortedList:e,draggableId:i,destinationIndex:n})=>{const r=e.findIndex(t=>t.id===i);if(r>=0){const t=e.filter(f=>f.id!==i);let o=n;r<n&&(o-=1),o=Math.min(o,t.length);const m=t[o-1],u=t[o];return p(m?.position,u?.position)}const s=e[n-1],c=e[n];return p(s?.position,c?.position)};export{h as t};

@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime-BReZaPw_.js";import{i as m}from"./useSidePanelAiChatThreadId-CWdR1p74.js";import{r as o}from"./data-display-C14SO0RZ-C2Nfx_VY.js";var r=t(),n=({workspaceMemberId:e,name:s,avatarUrl:i,colorSeed:a})=>(0,r.jsx)(m,{workspaceMemberId:e,children:(0,r.jsx)(o,{name:s,src:i,colorSeed:a,shape:"circle",size:"md"})});export{n as t};

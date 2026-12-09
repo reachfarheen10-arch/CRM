@@ -1,0 +1,1 @@
+import{o as r}from"./rolldown-runtime-CfSZB2vO.js";import{t as e}from"./react-DlfctsU9.js";import{t as l}from"./do-not-translate-DGdWRfxh.js";import{t as n}from"./useApolloClient-DKsjH9gH.js";var t=r(e(),1),a=(0,t.createContext)(null),m=()=>{const o=(0,t.useContext)(a);if(n(),!o)throw new Error(l("ApolloCoreClient not found"));return o};export{a as n,m as t};

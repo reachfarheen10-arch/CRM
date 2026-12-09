@@ -1,0 +1,1 @@
+import{t as e}from"./isDefined-FM3yQ4TQ.js";import{t as i}from"./NavigationMenuItemSectionDroppableConfig-B3MqMWdu.js";var s=({parentId:t,navigationMenuItemSection:r})=>{const{orphanDroppableId:o,listPrefix:a}=i[r];return e(t)?`${a}${t}`:o};export{s as t};

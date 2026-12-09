@@ -1,0 +1,1 @@
+import{n as o}from"./useComponentInstanceStateContext-BzOyTRjf.js";import{n as t}from"./flowComponentState-BCN7iVcg.js";var r=o({key:"workflowVisualizerWorkflowVersionIdComponentState",defaultValue:void 0,componentInstanceContext:t});export{r as t};

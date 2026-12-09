@@ -1,0 +1,1 @@
+import{t}from"./do-not-translate-DGdWRfxh.js";import{t as e}from"./bundle.umd.min-OhyiWwDi.js";var m=e(),u=r=>(0,m.slugify)(/^\d/.test(r)?t(`OPT${r}`):r,{trim:!0,separator:"_",allowedChars:"a-zA-Z0-9_"}).toUpperCase();export{u as t};

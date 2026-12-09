@@ -1,0 +1,1 @@
+import{t}from"./SettingsPath-B4IrK00i.js";import{t as o}from"./IconApps-BRel7Nyc.js";import{t as I}from"./IconShoppingBag-BvInKVBY.js";import{t as a}from"./SettingsApplicationsTabs-B6paBz0Q.js";var i={path:t.Applications,label:{id:"VDvaN2"},Icon:o,tabs:{[a.TABS_IDS.MARKETPLACE]:{label:{id:"Zt5PUS"},Icon:I},[a.TABS_IDS.INSTALLED]:{label:{id:"eQkgKV"},Icon:o}}};export{i as t};

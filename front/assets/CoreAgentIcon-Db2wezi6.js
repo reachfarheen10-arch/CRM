@@ -1,0 +1,1 @@
+import{t as s}from"./jsx-runtime-BReZaPw_.js";import{t as i}from"./assistant-avatar-C7IqSQDx.js";import{t as n}from"./getCoreAgentAvatar-7ngT_6n8.js";var p=s(),c=({agentId:r,avatarColor:t,avatarShape:o,size:e})=>{const{color:a,shape:m}=n({agentId:r,avatarColor:t,avatarShape:o});return(0,p.jsx)(i,{color:a,shape:m,size:e})};export{c as t};

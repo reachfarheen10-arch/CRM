@@ -1,0 +1,1 @@
+import{t as e}from"./isDefined-FM3yQ4TQ.js";import{t as n}from"./CurrencyCodeLabels-DxNi2mFo.js";var l=n,o=({currencyCode:t,locale:r})=>{const a=l[t]?.label;if(r==="en"&&e(a))return a;try{return new Intl.DisplayNames([r],{type:"currency",fallback:"none"}).of(t)??a??t}catch{return a??t}};export{o as t};

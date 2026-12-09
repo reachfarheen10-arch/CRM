@@ -1,0 +1,1 @@
+import{t as m}from"./jsx-runtime-BReZaPw_.js";import{t as a}from"./provider-IdGqmRc6.js";import{t as c}from"./ColoredIcon-Ep6B7lZa.js";import{t as e}from"./getObjectColorWithFallback-D51eh9mQ.js";var n=m(),j=({objectMetadataItem:o,size:r,stroke:t})=>{const{getIcon:i}=a();return(0,n.jsx)(c,{Icon:i(o?.icon),color:e(o),size:r,stroke:t})};export{j as t};

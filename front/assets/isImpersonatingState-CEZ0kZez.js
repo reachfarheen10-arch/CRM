@@ -1,0 +1,1 @@
+import{t as e}from"./currentUserWorkspaceState-CQ7c6vXB.js";import{t as r}from"./createAtomSelector-B50lliSU.js";var s=r({key:"isImpersonatingState",get:({get:t})=>t(e)?.isImpersonating===!0});export{s as t};

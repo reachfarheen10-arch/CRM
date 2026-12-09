@@ -1,0 +1,1 @@
+import{t as o}from"./createAtomSelector-B50lliSU.js";import{o as e}from"./getObjectPermissionsForObject-CxkzUtxH.js";var a=o({key:"frontComponentsSelector",get:({get:t})=>t(e,"frontComponents").current});export{a as t};

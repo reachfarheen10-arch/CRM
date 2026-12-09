@@ -1,0 +1,1 @@
+import{t as r}from"./jsx-runtime-BReZaPw_.js";import{n as t}from"./theme-BXGZ3KmA-DeFNk_d7.js";import{t as e}from"./IconChevronRight-DTdvLIfR.js";var i=r(),a=()=>{const o=t();return(0,i.jsx)(e,{size:o.icon.size.md,stroke:o.icon.stroke.sm,color:o.font.color.light})};export{a as t};

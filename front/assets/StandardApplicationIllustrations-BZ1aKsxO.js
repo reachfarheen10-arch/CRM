@@ -1,0 +1,1 @@
+var s="/assets/custom-fields-and-objects-D-3S_85z.webp",a="/assets/custom-layouts-DPMH0Col.webp",d=[s,a],e="/assets/dashboards-Kg038owN.webp",t="/assets/kanbans-DpsgCPf-.webp",o="/assets/people-and-companies-CbK5-KbH.webp",_="/assets/workflows-cAjWDAYz.webp",l=[_,t,e,o];export{d as n,l as t};

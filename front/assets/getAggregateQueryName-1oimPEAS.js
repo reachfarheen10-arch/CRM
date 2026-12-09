@@ -1,0 +1,1 @@
+import{t}from"./isDefined-FM3yQ4TQ.js";import{t as e}from"./do-not-translate-DGdWRfxh.js";import{t as o}from"./capitalize-B7GXOKKC.js";var i=r=>{if(!t(r))throw new Error(e("objectMetadataNamePlural is required"));return e(`Aggregate${o(r)}`)};export{i as t};

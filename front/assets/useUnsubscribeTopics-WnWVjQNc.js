@@ -1,0 +1,1 @@
+import{t as o}from"./useQuery-CZtEdkul.js";import{t as i}from"./unsubscribeTopics-BTmRVP8g.js";var e=()=>{const{data:s,loading:r}=o(i);return{unsubscribeTopics:s?.unsubscribeTopics??[],loading:r}};export{e as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BReZaPw_.js";import{n as r,t as o}from"./SettingsDevelopersWebhookForm-hfyYwwS0.js";var t=e(),i=()=>(0,t.jsx)(o,{mode:r.Create});export{i as SettingsDevelopersWebhookNew};

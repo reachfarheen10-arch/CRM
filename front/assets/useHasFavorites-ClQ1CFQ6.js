@@ -1,0 +1,1 @@
+import{t as o}from"./isDefined-FM3yQ4TQ.js";import{t as r}from"./useSortedNavigationMenuItems-DwSK39YZ.js";var n=()=>{const{navigationMenuItemsSorted:t}=r();return t.some(e=>!o(e.parentId))};export{n as t};

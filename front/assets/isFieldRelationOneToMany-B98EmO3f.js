@@ -1,0 +1,1 @@
+import{i,r as o}from"./mapObjectMetadataToGraphQLQuery-BbV48F46.js";import{at as e}from"./schema-BZZCbC5Y.js";var r=a=>i(a)&&a.metadata.relationType===e.ONE_TO_MANY,l=a=>o(a)&&a.metadata.relationType===e.ONE_TO_MANY;export{r as n,l as t};

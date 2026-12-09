@@ -1,0 +1,1 @@
+var d=(a,t)=>{let z=t?.allowIp??!0,r=t?.allowLocalhost??!0,s=/^(((?!-))(xn--|_)?[a-z0-9-]{0,61}[a-z0-9]{1,1}\.){1,10}(xn--)?([a-z0-9][a-z0-9-]{0,60}|[a-z0-9-]{1,30}\.[a-z]{2,})$/.test(a),l=/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(a),o=a==="localhost"||a==="127.0.0.1";return o&&!r||l&&!z?!1:s||o||l};export{d as t};

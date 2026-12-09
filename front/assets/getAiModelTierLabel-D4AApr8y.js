@@ -1,0 +1,1 @@
+import{t as a}from"./dist-DWL0ern5.js";var r=["none","minimal","low","medium","high","xhigh","max"],i=e=>r.includes(e),s=e=>{switch(e){case"extraFast":return a._({id:"4NR4Ja"});case"fast":return a._({id:"KziH2K"});case"balanced":return a._({id:"kJygHz"});case"smart":return a._({id:"ZKXQ0a"});case"extraSmart":return a._({id:"Y64TrM"})}};export{i as n,s as t};

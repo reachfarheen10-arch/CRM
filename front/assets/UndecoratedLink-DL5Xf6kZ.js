@@ -1,0 +1,1 @@
+import{t as o}from"./jsx-runtime-BReZaPw_.js";import{r as n}from"./chunk-Z7SQORRT-CL4WTPlN.js";import{n as m}from"./dist-a3bb9WNX.js";var d=o(),u={undecoratedLink:"uexihlt"},c=({className:r,children:e,to:t,replace:a=!1,onClick:i,fullWidth:s=!1})=>(0,d.jsx)(n,{to:t,replace:a,onClick:i,className:m(u.undecoratedLink,r),style:s?{width:"100%"}:void 0,children:e});export{c as t};

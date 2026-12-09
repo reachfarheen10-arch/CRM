@@ -1,0 +1,1 @@
+import{o as a}from"./objectMetadataItemsSelector-AkvZtF8r.js";var o=r=>r==="STORED"||r==="WRITE_TIME",u=({formula:r})=>{if(a({formula:r}))return o(r?.evaluation)?r.evaluation:"QUERY_TIME"},f=({formula:r})=>u({formula:r})==="QUERY_TIME";export{u as n,o as r,f as t};

@@ -1,0 +1,1 @@
+import{t as c}from"./toDate-ChgK9jKT.js";var f={};function O(){return f}function u(o,e){const a=O(),n=e?.weekStartsOn??e?.locale?.options?.weekStartsOn??a.weekStartsOn??a.locale?.options?.weekStartsOn??0,t=c(o,e?.in),s=t.getDay(),r=(s<n?7:0)+s-n;return t.setDate(t.getDate()-r),t.setHours(0,0,0,0),t}export{O as n,u as t};

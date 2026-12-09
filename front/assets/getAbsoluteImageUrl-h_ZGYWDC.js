@@ -1,0 +1,1 @@
+import{t}from"./build-r_V6AMlN.js";import{t as o}from"./getImageAbsoluteURI-4xrQ9VRC.js";import{t as i}from"./config-B1E7I59J.js";var m=t(),p=r=>(0,m.isNonEmptyString)(r)?o({imageUrl:r,baseUrl:i}):void 0;export{p as t};

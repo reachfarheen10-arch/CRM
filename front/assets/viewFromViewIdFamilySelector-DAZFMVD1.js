@@ -1,0 +1,1 @@
+import{t}from"./createAtomSelector-B50lliSU.js";import{t as a}from"./createAtomFamilySelector-Btk5aZjD.js";import{t as o}from"./viewsSelector-C7-cCOay.js";var m=t({key:"viewsByIdMapSelector",get:({get:r})=>new Map(r(o).map(e=>[e.id,e]))}),p=a({key:"viewFromViewIdFamilySelector",get:({viewId:r})=>({get:e})=>e(m).get(r),areEqual:(r,e)=>r===e});export{m as n,p as t};

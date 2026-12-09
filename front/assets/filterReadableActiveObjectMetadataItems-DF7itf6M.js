@@ -1,0 +1,1 @@
+import{t as s}from"./isDefined-FM3yQ4TQ.js";import{t as o}from"./canAccessThroughAllRecordsOrRlsPermission-Bvn_nizt.js";var f=(t,i)=>t.filter(r=>{if(!r.isActive)return!1;const e=i[r.id];return s(e)?o({objectRecordsPermissions:e,operationType:"read"}):!0});export{f as t};

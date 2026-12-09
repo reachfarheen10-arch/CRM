@@ -1,0 +1,1 @@
+import{i as t}from"./useAtomStateValue-C-r9D9dQ.js";import{pt as r}from"./schema-BZZCbC5Y.js";var o=t({key:"supportChatState",defaultValue:{supportDriver:r.NONE,supportFrontChatId:null}});export{o as t};

@@ -1,0 +1,1 @@
+import{o as e}from"./feedback-BbFLvKry-D-Zi1gFz.js";import{t as s}from"./getToastOptionsFromError-46Cj7uoA.js";import{Ei as a,Ir as i}from"./graphql-Bk6CDqrY.js";import{t as m}from"./useMutation-CH0sFZUM.js";var f=()=>{const[t]=m(a),{enqueueToast:o}=e();return{sendInvitation:async n=>await t({variables:n,refetchQueries:[i],onError:r=>{o(s({error:r}))}})}};export{f as t};

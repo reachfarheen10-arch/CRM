@@ -1,0 +1,1 @@
+import{n as e}from"./buildFullRichTextExtensions-D5EREGZT.js";import{t as a}from"./parseLegacyMarkdownDocument-FGy19GnC.js";var i={chrome:"field",variant:"app",minHeight:120,enableFullScreen:!0,parseLegacyDocument:a,buildExtensions:e};export{i as t};

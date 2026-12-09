@@ -1,0 +1,1 @@
+import{t as l}from"./jsx-runtime-BReZaPw_.js";import{t as s}from"./clsx-DWz4Q8_5.js";var t=l(),m={label:"lg8oa9w"},p=({children:a,className:r,htmlFor:e})=>(0,t.jsx)("label",{className:s(m.label,r),htmlFor:e,children:a});export{p as t};

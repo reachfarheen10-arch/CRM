@@ -1,0 +1,1 @@
+var i={circle:{id:"7xMmki"},cookie:{id:"SB9yVb"},cloud:{id:"XLMJ7O"},clover:{id:"ExH3eu"},flower:{id:"abEdHK"},burst:{id:"/blpUq"},pill:{id:"qoLYkj"},arch:{id:"DzER9P"},gem:{id:"WFxtuG"},hexagon:{id:"tIb8bD"}};export{i as t};

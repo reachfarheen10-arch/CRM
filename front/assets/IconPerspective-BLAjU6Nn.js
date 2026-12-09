@@ -1,0 +1,1 @@
+import{p as e}from"./theme-BXGZ3KmA-DeFNk_d7.js";var a=[["path",{d:"M6.141 4.163l12 1.714a1 1 0 0 1 .859 .99v10.266a1 1 0 0 1 -.859 .99l-12 1.714a1 1 0 0 1 -1.141 -.99v-13.694a1 1 0 0 1 1.141 -.99",key:"svg-0"}]],o=e("outline","perspective","Perspective",a);export{o as t};

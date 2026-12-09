@@ -1,0 +1,1 @@
+var e=({imageUrl:t,baseUrl:s})=>{let r=t.toLowerCase();return["http:","https:","data:","blob:"].some(a=>r.startsWith(a))||t.startsWith("//")?t:t.startsWith("/")?new URL(`/files${t}`,s).toString():new URL(`/files/${t}`,s).toString()};export{e as t};

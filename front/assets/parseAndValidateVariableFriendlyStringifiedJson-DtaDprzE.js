@@ -1,0 +1,1 @@
+import{C as i,T as t,o as n}from"./schemas-ByXsgAQb.js";var l=i(t(),n()),d=e=>{let a;try{a=JSON.parse(e)}catch(s){return{isValid:!1,error:String(s)}}const r=l.safeParse(a);return r.success?{isValid:!0,data:r.data}:{isValid:!1,error:r.error.issues[0].message}};export{d as t};

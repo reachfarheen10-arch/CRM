@@ -1,0 +1,1 @@
+import{t as n}from"./getLogoUrlFromDomainName-DDsW4Pc8.js";import{t as o}from"./isAbsoluteUrl-DOtEklk2.js";var p=r=>{let t=(r??"").trim();if(!t)return;let e=o(t)?t:`https://${t}`;try{let m=new URL(e).hostname;return n(m)}catch{return}};export{p as t};

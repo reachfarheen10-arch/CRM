@@ -1,0 +1,1 @@
+import{t as r}from"./isDefined-FM3yQ4TQ.js";import{a as t,r as o}from"./getCurrentAiChatPageThreadId-D80FfHoW.js";import{t as i}from"./createAtomFamilySelector-Btk5aZjD.js";var l=i({key:"aiChatThreadIsDirectMessageFamilySelector",get:e=>({get:a})=>r(e)?a(t,e)?.conversationType===o.DIRECT_MESSAGE:!1});export{l as t};

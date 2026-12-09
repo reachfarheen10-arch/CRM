@@ -1,0 +1,1 @@
+import{o as i}from"./rolldown-runtime-CfSZB2vO.js";import{t as s}from"./react-DlfctsU9.js";var E=i(s(),1),c=({onBrowserEvent:t,eventName:e})=>{(0,E.useEffect)(()=>{const r=o=>{const n=o.detail;t(n)};return window.addEventListener(e,r),()=>{window.removeEventListener(e,r)}},[e,t])},_="sse-client-reconnected";export{c as n,_ as t};

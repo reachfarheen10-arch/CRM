@@ -1,0 +1,1 @@
+import{t as i}from"./dist-DWL0ern5.js";import{t as a}from"./FileSaver.min-DMH8nwii.js";var o=a(),s=(r,t)=>fetch(r).then(e=>e.status===200?e.blob():Promise.reject(i._({id:"hGfbkg"}))).then(e=>{(0,o.saveAs)(e,t)});export{s as t};

@@ -1,0 +1,1 @@
+import{u as d}from"./contextStoreCurrentPageTypeComponentState-Cymnz-qG.js";var i=(a={})=>{const{resetNavigationStack:e=!1,shouldOpenInFullPage:t=!1}=a,{openAiChatThread:r}=d();return{handleThreadClick:h=>r({threadId:h.id,shouldOpenInFullPage:t,resetNavigationStack:e})}};export{i as t};

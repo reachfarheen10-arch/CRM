@@ -1,0 +1,1 @@
+import{t as e}from"./getAppPath-CUejQRat.js";import{t}from"./AppPath-BPxo0rj9.js";import{t as o}from"./dist-DWL0ern5.js";var n=(r=[])=>[{children:o._({id:"8Uv5e6"}),href:e(t.AgentIndexPage)},...r];export{n as t};

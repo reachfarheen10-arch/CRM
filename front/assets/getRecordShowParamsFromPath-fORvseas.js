@@ -1,0 +1,1 @@
+import{g as m,m as c}from"./chunk-Z7SQORRT-CL4WTPlN.js";import{t as o}from"./isDefined-FM3yQ4TQ.js";import{t as s}from"./AppPath-BPxo0rj9.js";var d=e=>{const a=c(s.RecordShowPage,m(e).pathname??""),r=a?.params.objectNameSingular,t=a?.params.objectRecordId;return!o(r)||!o(t)?null:{objectNameSingular:r,objectRecordId:t}};export{d as t};

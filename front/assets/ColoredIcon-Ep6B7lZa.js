@@ -1,0 +1,1 @@
+import{t as m}from"./jsx-runtime-BReZaPw_.js";import{t as s}from"./data-display-DqwzsyOY-CvbDoXJb.js";import{n}from"./theme-BXGZ3KmA-DeFNk_d7.js";var a=m(),x=({Icon:o,color:t,size:e,stroke:i})=>{const r=n();return(0,a.jsx)(o,{size:e??r.icon.size.md,stroke:i??r.icon.stroke.md,color:s(t).iconColor})};export{x as t};

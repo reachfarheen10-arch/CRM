@@ -1,0 +1,1 @@
+import{t as e}from"./isDefined-FM3yQ4TQ.js";import{t as i}from"./ConnectedAccountProvider-B42GBJCF.js";var d=r=>(r.provider===i.GOOGLE||r.provider===i.MICROSOFT)&&(e(r.authFailedAt)||e(r.archivedAt));export{d as t};

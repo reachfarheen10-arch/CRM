@@ -1,0 +1,1 @@
+import{t as a}from"./getFieldMetadataItemByIdOrThrow-CO-emDez.js";var r=({fieldMetadataId:t,objectMetadataItems:e})=>{try{return a({fieldMetadataId:t,objectMetadataItems:e})}catch{return{fieldMetadataItem:void 0,objectMetadataItem:void 0}}};export{r as t};

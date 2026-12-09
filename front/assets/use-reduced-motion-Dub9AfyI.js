@@ -1,0 +1,1 @@
+import{o}from"./rolldown-runtime-CfSZB2vO.js";import{t as r}from"./react-DlfctsU9.js";import{c as t,o as s,s as i}from"./proxy-Cf2YhC9F.js";var n=o(r(),1);function d(){!i.current&&s();const[e]=(0,n.useState)(t.current);return e}export{d as t};

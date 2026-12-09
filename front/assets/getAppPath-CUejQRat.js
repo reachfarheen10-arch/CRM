@@ -1,0 +1,1 @@
+import{o as s}from"./rolldown-runtime-CfSZB2vO.js";import{p as n}from"./chunk-Z7SQORRT-CL4WTPlN.js";import{t}from"./isDefined-FM3yQ4TQ.js";import{t as p}from"./lib-CAk3movk.js";var l=s(p(),1),j=(m,e,o)=>{let r=m;if(t(e)&&(r=n(r,e)),t(o)){let a=Object.fromEntries(Object.entries(o).filter(([b,f])=>t(f))),i=l.default.stringify(a);i!==""&&(r+=`?${i}`)}return r};export{j as t};

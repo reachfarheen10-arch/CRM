@@ -1,0 +1,1 @@
+import{o as t}from"./rolldown-runtime-CfSZB2vO.js";import{t as o}from"./react-DlfctsU9.js";import{f as r}from"./useSidePanelMenu-oVV1dVIL.js";var i=t(o(),1),m=e=>{(0,i.useEffect)(()=>(window.addEventListener(r,e),()=>{window.removeEventListener(r,e)}),[e])};export{m as t};

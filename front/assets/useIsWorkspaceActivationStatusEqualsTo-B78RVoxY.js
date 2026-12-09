@@ -1,0 +1,1 @@
+import{t as E}from"./useAtomStateValue-C-r9D9dQ.js";import{t as a}from"./currentWorkspaceState-BOx0ijHt.js";var I=(function(t){return t.ONGOING_CREATION="ONGOING_CREATION",t.PENDING_CREATION="PENDING_CREATION",t.CREATED="CREATED",t.ACTIVE="ACTIVE",t.INACTIVE="INACTIVE",t.SUSPENDED="SUSPENDED",t})({}),o=t=>E(a)?.activationStatus===t;export{I as n,o as t};

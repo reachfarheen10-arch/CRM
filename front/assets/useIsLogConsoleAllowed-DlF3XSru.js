@@ -1,0 +1,1 @@
+import{n as r}from"./useIsMobile-CjoKckkG-CuBfiTzG.js";import{tt as e}from"./schema-BZZCbC5Y.js";import{t as i}from"./useHasPermissionFlag-DAfMtKhJ.js";var n=()=>{const s=i(e.SECURITY),o=r();return s&&!o};export{n as t};

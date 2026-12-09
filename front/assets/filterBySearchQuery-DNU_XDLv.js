@@ -1,0 +1,1 @@
+import{t as l}from"./build-r_V6AMlN.js";import{t as i}from"./normalizeSearchText-DLmPiBUZ-DMpjoB51.js";var m=l(),p=({items:r,searchQuery:t,getSearchableValues:e})=>{if(!(0,m.isNonEmptyString)(t))return r;const o=i(t);return r.filter(n=>e(n).some(u=>i(u).includes(o)))};export{p as t};

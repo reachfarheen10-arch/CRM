@@ -1,0 +1,1 @@
+import{o as e}from"./getObjectPermissionsForObject-CxkzUtxH.js";import{t as o}from"./createAtomFamilySelector-Btk5aZjD.js";import{t as r}from"./isMetadataStoreEntityUpToDate-CwZfTUNR.js";var p=o({key:"isMetadataStoreEntityUpToDateFamilySelector",get:t=>({get:a})=>r(a(e,t))});export{p as t};

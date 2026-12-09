@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BReZaPw_.js";import{i as t}from"./useAtomStateValue-C-r9D9dQ.js";import{t as a}from"./dist-a3bb9WNX.js";var d=t({key:"verifyEmailRedirectPathState",defaultValue:void 0}),r=e(),i=a("div")({name:"StyledContainer",class:"sd01w5e",propsAsIs:!1}),l=()=>(0,r.jsx)(i,{});export{d as n,l as t};

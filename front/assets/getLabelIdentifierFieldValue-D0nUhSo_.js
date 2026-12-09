@@ -1,0 +1,1 @@
+import{t as o}from"./isDefined-FM3yQ4TQ.js";import{t as e}from"./isFieldValueRestricted-Cj302yEW.js";import{t as m}from"./dist-DWL0ern5.js";import{L as f}from"./schema-BZZCbC5Y.js";var u=(i,t)=>{if(!o(t))return i.id;const r=i[t.name];return t.type===f.FULL_NAME?`${r?.firstName??""} ${r?.lastName??""}`:e(r)?m._({id:"51G4/+"}):o(r)?`${r}`:""};export{u as t};

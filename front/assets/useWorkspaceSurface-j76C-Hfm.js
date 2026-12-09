@@ -1,0 +1,1 @@
+import{o as r}from"./rolldown-runtime-CfSZB2vO.js";import{t as e}from"./react-DlfctsU9.js";import{t as o}from"./MainContextStoreInstanceId-C8JYzfJ3.js";var t=r(e(),1),a=(0,t.createContext)({type:"main",instanceId:o,ownsRouteLocation:!0}),i=()=>(0,t.useContext)(a);export{a as n,i as t};

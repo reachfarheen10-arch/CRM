@@ -1,0 +1,1 @@
+import{n}from"./theme-BXGZ3KmA-DeFNk_d7.js";import{t}from"./use-reduced-motion-Dub9AfyI.js";var e=()=>{const o=n();return t()?{duration:0}:{duration:o.animation.duration.normal,ease:"easeInOut"}};export{e as t};

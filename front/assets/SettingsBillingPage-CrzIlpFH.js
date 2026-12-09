@@ -1,0 +1,1 @@
+import{t as a}from"./SettingsPath-B4IrK00i.js";import{t as I}from"./IconCreditCard-D3yc3i5y.js";var i={BILLING_INFORMATION:"billing-information"},N="billing",n={path:a.Billing,label:{id:"R+w/Va"},Icon:I,tabs:{[N]:{label:{id:"R+w/Va"},Icon:I,sections:{[i.BILLING_INFORMATION]:{label:{id:"nvgUPq"},keywords:[{id:"F7nA5/"},{id:"ENEPLY"}]}}}}};export{N as n,i as r,n as t};

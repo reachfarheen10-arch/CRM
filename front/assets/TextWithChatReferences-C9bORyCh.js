@@ -1,0 +1,1 @@
+import{t as r}from"./jsx-runtime-BReZaPw_.js";import{a as s,f as t}from"./LazyMarkdownRenderer-BRqgxQOi.js";var i="ask_questions",a=r(),o=({text:e})=>(0,a.jsx)(s,{segments:t(e)});export{i as n,o as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BReZaPw_.js";import{w as r}from"./chunk-Z7SQORRT-CL4WTPlN.js";import{n as t,t as s}from"./SettingsDevelopersWebhookForm-hfyYwwS0.js";var m=e(),p=()=>{const{webhookId:o}=r();return(0,m.jsx)(s,{mode:t.Edit,webhookId:o})};export{p as SettingsDevelopersWebhookDetail};

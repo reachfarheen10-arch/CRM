@@ -1,0 +1,1 @@
+import{t as o}from"./isDefined-FM3yQ4TQ.js";import{t as r}from"./dist-DWL0ern5.js";import{t as a}from"./SettingsCompositeFieldTypeConfigs-C0-wn1_l.js";var F=(t,i)=>{const e=a[t].subFields.find(s=>s.subFieldName===i)?.subFieldLabel;return o(e)?r._(e):""};export{F as t};

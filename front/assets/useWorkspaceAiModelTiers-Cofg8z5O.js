@@ -1,0 +1,1 @@
+import{t}from"./useAtomStateValue-C-r9D9dQ.js";import{t as r}from"./currentWorkspaceState-BOx0ijHt.js";var o=()=>{const e=t(r);return{chatTier:e?.aiChatModelTier??"fast",agentTier:e?.aiAgentModelTier??"fast"}};export{o as t};

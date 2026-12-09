@@ -1,0 +1,1 @@
+import{t as r}from"./jsx-runtime-BReZaPw_.js";import{t as a}from"./dist-a3bb9WNX.js";var e=r(),t=a("div")({name:"StyledSeparator",class:"sr9jop3",propsAsIs:!1}),p=()=>(0,e.jsx)(t,{role:"separator"});export{p as t};

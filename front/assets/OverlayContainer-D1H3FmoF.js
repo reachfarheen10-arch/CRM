@@ -1,0 +1,1 @@
+import{t as a}from"./dist-a3bb9WNX.js";import{r as e}from"./useThemeColorScheme-IR2nHD5b-Do4iY-Ju.js";var o=()=>({hasDangerBorder:r})=>e.border.color[r?"danger":"medium"],s=()=>({borderRadius:r})=>e.border.radius[r??"md"],t=a("div")({name:"OverlayContainer",class:"olkjhse",propsAsIs:!1,vars:{"olkjhse-0":[o()],"olkjhse-1":[s()]}});export{t};

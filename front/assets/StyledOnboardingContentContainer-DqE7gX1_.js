@@ -1,1 +1,0 @@
-import{fO as e,fV as s,lm as n,fW as o,hV as r}from"./index-BoTd0sqO.js";const l=()=>{const a=e();return{readCaptchaToken:s.useCallback(()=>{const t=a.get(n.atom);if(o(t))return t},[a])}},p=/^.{8,50}$/,i=r("div")({name:"StyledOnboardingContentContainer",class:"s1slnm83",propsAsIs:!1});export{p as P,i as S,l as u};

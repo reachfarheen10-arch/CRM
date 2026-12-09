@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BReZaPw_.js";import{i as t,y as s}from"./chunk-Z7SQORRT-CL4WTPlN.js";var i=e(),n=({to:r})=>{const a=s();return(0,i.jsx)(t,{to:{pathname:r,search:a.search,hash:a.hash},replace:!0})};export{n as t};

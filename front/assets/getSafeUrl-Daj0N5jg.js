@@ -1,0 +1,1 @@
+var n=["http:","https:","mailto:","tel:"],e="https://same-origin-probe.invalid",i=t=>{if(t.startsWith("/"))try{return new URL(t,e).origin===e}catch{return!1}try{let r=new URL(t);return n.includes(r.protocol)}catch{return!1}},a=t=>{if(!t||t.trim().length===0)return;if(i(t))return t;if(t.startsWith("/"))return;let r=`https://${t}`;return i(r)?r:void 0};export{i as n,a as t};

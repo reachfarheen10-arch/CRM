@@ -1,0 +1,1 @@
+import{p as o}from"./theme-BXGZ3KmA-DeFNk_d7.js";var a=[["path",{d:"M10 13a2 2 0 1 0 4 0a2 2 0 1 0 -4 0",key:"svg-0"}],["path",{d:"M12 15v4",key:"svg-1"}],["path",{d:"M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2",key:"svg-2"}]],t=o("outline","folder-root","FolderRoot",a);export{t};

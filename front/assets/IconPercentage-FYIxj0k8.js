@@ -1,0 +1,1 @@
+import{p as e}from"./theme-BXGZ3KmA-DeFNk_d7.js";var a=[["path",{d:"M16 17a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",key:"svg-0"}],["path",{d:"M6 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",key:"svg-1"}],["path",{d:"M6 18l12 -12",key:"svg-2"}]],o=e("outline","percentage","Percentage",a);export{o as t};

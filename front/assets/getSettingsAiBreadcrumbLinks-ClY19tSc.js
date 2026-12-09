@@ -1,0 +1,1 @@
+import{n as r,t as i}from"./SettingsPath-B4IrK00i.js";import{t as e}from"./dist-DWL0ern5.js";import{t as o}from"./SettingsAiPage-BniMFupZ.js";var s=({currentPageLabel:t,tabId:a})=>[{children:e._({id:"pmUArF"}),href:r(i.General)},{children:e._(o.label),href:r(i.AI,void 0,void 0,a)},{children:t}];export{s as t};

@@ -1,0 +1,1 @@
+import{t as s}from"./build-r_V6AMlN.js";import{t as a}from"./isDefined-FM3yQ4TQ.js";var n=new Set(["__proto__","constructor","prototype"]),e=s(),f=(i,o)=>{if(!(0,e.isString)(o))return;let p=o.split("."),r=i;for(let t of p){if(!a(r)||!(0,e.isObject)(r)||n.has(t)||!Object.prototype.hasOwnProperty.call(r,t))return;r=r[t]}return r};export{n,f as t};

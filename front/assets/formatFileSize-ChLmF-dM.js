@@ -1,0 +1,1 @@
+import{t}from"./dist-DWL0ern5.js";var u=r=>r>1024*1024?t._({id:"ZTysYT",values:{0:(r/(1024*1024)).toFixed(1)}}):r>1024?t._({id:"BaQ5Y3",values:{0:(r/1024).toFixed(1)}}):t._({id:"uBc1fu",values:{size:r}});export{u as t};

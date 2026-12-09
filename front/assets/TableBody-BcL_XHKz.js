@@ -1,0 +1,1 @@
+import{t as r}from"./dist-a3bb9WNX.js";import{r as s}from"./useThemeColorScheme-IR2nHD5b-Do4iY-Ju.js";var e=()=>({hasTopBorder:a})=>a?`1px solid ${s.border.color.light}`:"none",o=()=>({padding:a})=>a??`${s.spacing[2]} 0`,t=r("div")({name:"StyledTableBody",class:"s6pgajb",propsAsIs:!1,vars:{"s6pgajb-0":[e()],"s6pgajb-1":[o()]}});export{t};

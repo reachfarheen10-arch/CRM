@@ -1,0 +1,1 @@
+var m=(l,e,r,p=!1)=>{if(p)return r.map(i=>({or:[{[e]:{[i]:{is:"NULL"}}},{[e]:{[i]:{ilike:""}}}]}));let a=l.trim().split(/\s+/).filter(Boolean);return a.length<=1?r.map(i=>({[e]:{[i]:{ilike:`%${a[0]??""}%`}}})):[{and:a.map(i=>({or:r.map(t=>({[e]:{[t]:{ilike:`%${i}%`}}}))}))}]};export{m as t};

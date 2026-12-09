@@ -1,0 +1,1 @@
+import{o as r}from"./rolldown-runtime-CfSZB2vO.js";import{t as o}from"./react-DlfctsU9.js";import{t as s}from"./useAtomStateValue-C-r9D9dQ.js";import{r as a,t as m}from"./getObjectPermissionsForObject-CxkzUtxH.js";var i=r(o(),1),p=t=>{const e=s(a);return(0,i.useMemo)(()=>m(e,t),[e,t])};export{p as t};

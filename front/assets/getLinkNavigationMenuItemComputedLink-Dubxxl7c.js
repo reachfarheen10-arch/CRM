@@ -1,0 +1,1 @@
+import{t as i}from"./build-r_V6AMlN.js";import{t as n}from"./ensureAbsoluteUrl-CbSFrLYo.js";import{t as o}from"./isSafeInternalPath-BJXHn0VB.js";var m=i(),p=t=>{const r=(t.link??"").trim();return(0,m.isNonEmptyString)(r)?o(r)?r:n(r):""};export{p as t};

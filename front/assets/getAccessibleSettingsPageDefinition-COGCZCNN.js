@@ -1,0 +1,1 @@
+import{t as n}from"./isDefined-FM3yQ4TQ.js";var o=({pageDefinition:t,hasRequiredAccess:e})=>{if(!n(t.tabs))return t;const b=Object.entries(t.tabs).filter(([,s])=>e(s)).map(([s,r])=>[s,{...r,sections:Object.fromEntries(Object.entries(r.sections??{}).filter(([,c])=>e(c)))}]);return{...t,tabs:Object.fromEntries(b)}};export{o as t};

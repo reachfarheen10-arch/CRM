@@ -17,7 +17,7 @@ The branded web app in `front/` and the server image in the `Dockerfile` must be
 5. Build, using the Node version in Twenty's `.nvmrc` and the Yarn bundled in `.yarn/releases`:
 
    ```bash
-   yarn workspaces focus twenty twenty-front twenty-front-component-renderer twenty-ui twenty-shared twenty-sdk twenty-client-sdk
+   yarn workspaces focus twenty-monorepo twenty twenty-front twenty-front-component-renderer twenty-ui twenty-shared twenty-sdk twenty-client-sdk
    npx nx run twenty-front:lingui:compile      # do NOT run lingui:extract, it resets en.po
    NODE_OPTIONS="--max-old-space-size=11000" npx nx build twenty-front
    ```

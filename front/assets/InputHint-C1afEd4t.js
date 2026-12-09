@@ -1,0 +1,1 @@
+import{t as i}from"./jsx-runtime-BReZaPw_.js";import{t as e}from"./clsx-DWz4Q8_5.js";var m=i(),r={hint:"h1i89ae6",danger:"d1sgh82t"},p=({children:t,className:s,danger:a})=>(0,m.jsx)("div",{className:e(r.hint,a&&r.danger,s),children:t});export{p as t};

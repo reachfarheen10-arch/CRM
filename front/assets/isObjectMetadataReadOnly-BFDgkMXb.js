@@ -1,0 +1,1 @@
+import{t as o}from"./isDefined-FM3yQ4TQ.js";import{t as s}from"./canAccessThroughAllRecordsOrRlsPermission-Bvn_nizt.js";var t=({objectPermissions:i,objectMetadataItem:r})=>o(i)&&!s({objectRecordsPermissions:i,operationType:"update"})||o(r)&&(!r.isUIEditable||r.isRemote);export{t};

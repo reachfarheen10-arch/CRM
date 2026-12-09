@@ -7,7 +7,7 @@
 # To upgrade: rebuild front/ from the new Twenty tag (see docs/UPGRADING.md)
 # and change TWENTY_VERSION below to match. The two must always be the same version.
 
-ARG TWENTY_VERSION=v2.9.0
+ARG TWENTY_VERSION=v2.71.0
 FROM twentycrm/twenty:${TWENTY_VERSION}
 
 # Public URL of this CRM, used for the logo in emails. Railway passes the

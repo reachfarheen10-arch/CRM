@@ -1,1 +1,0 @@
-import{fP as s,g8 as a,g1 as n,g9 as c,fV as i}from"./index-BoTd0sqO.js";const h=()=>{const t=s(a),[o]=n(c);return{currentUserWorkspaceTwoFactorAuthenticationMethods:i.useMemo(()=>{const r={};return(t?.twoFactorAuthenticationMethodSummary??[]).forEach(e=>r[e.strategy]=e),r},[t]),initiateCurrentUserWorkspaceOtpProvisioning:o}};export{h as u};

@@ -1,0 +1,1 @@
+import{Ct as t,x as n}from"./useSidePanelMenu-oVV1dVIL.js";import{t as o}from"./createAtomSelector-B50lliSU.js";var s=o({key:"side-panel/sidePanelPageInfoSelector",get:({get:a})=>{const e=a(n).at(-1);return{page:e?.page??t.CommandMenuDisplay,title:e?.pageTitle,Icon:e?.pageIcon,instanceId:e?.pageId??""}}});export{s as t};

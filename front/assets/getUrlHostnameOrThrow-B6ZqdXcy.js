@@ -1,0 +1,1 @@
+import{t as a}from"./absoluteUrlSchema-BReMRm88.js";var o=t=>{let r=a.safeParse(t);if(!r.success)throw Error("Invalid URL");try{return new URL(r.data).hostname}catch{throw Error("Invalid URL")}};export{o as t};

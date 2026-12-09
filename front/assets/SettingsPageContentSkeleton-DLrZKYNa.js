@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BReZaPw_.js";import{t as s}from"./dist-a3bb9WNX.js";import{t as r}from"./SettingsPageContainer-B_iNK416.js";var t=e(),n=s("div")({name:"StyledPageContentSkeleton",class:"sbzs962",propsAsIs:!1}),l=()=>(0,t.jsx)(r,{children:(0,t.jsx)(n,{})});export{l as t};

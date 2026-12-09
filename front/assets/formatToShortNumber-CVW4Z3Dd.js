@@ -1,0 +1,1 @@
+var x=r=>{let a=r<0?"-":"",e=Math.abs(r),t=(b,o)=>a+b.toFixed(1).replace(/\.?0+$/,"")+o;return Number(e.toFixed(1))<1e3?t(e,""):Number((e/1e3).toFixed(1))<1e3?t(e/1e3,"k"):Number((e/1e6).toFixed(1))<1e3?t(e/1e6,"m"):t(e/1e9,"b")};export{x as t};

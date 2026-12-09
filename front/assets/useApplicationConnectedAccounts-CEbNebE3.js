@@ -1,0 +1,1 @@
+import{t as n}from"./build-r_V6AMlN.js";import{a as r}from"./graphql-Bk6CDqrY.js";import{t as a}from"./useQuery-CZtEdkul.js";var i=n(),m=t=>{const{data:o,loading:c,refetch:e}=a(r,{variables:{applicationId:t},skip:!(0,i.isNonEmptyString)(t),fetchPolicy:"cache-and-network"});return{accounts:o?.applicationConnectedAccounts??[],loading:c,refetch:e}};export{m as t};

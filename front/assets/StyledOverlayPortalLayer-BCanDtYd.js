@@ -1,0 +1,1 @@
+import{t as r}from"./dist-a3bb9WNX.js";import{t as o}from"./RootStackingContextZIndices-BF1ksRRQ.js";var t=()=>({isAboveModal:a})=>a?o.DropdownPortalAboveModal:o.DropdownPortalBelowModal,s=r("div")({name:"StyledOverlayPortalLayer",class:"s2oc6qg",propsAsIs:!1,vars:{"s2oc6qg-0":[t()]}});export{s as t};

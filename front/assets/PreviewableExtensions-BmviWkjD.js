@@ -1,0 +1,1 @@
+var s=t=>{const p=t.lastIndexOf(".");return p===-1?{name:t,extension:""}:{name:t.substring(0,p),extension:t.substring(p)}},n=["bmp","csv","odt","doc","docx","gif","htm","html","jpg","jpeg","pdf","png","ppt","pptx","tiff","txt","xls","xlsx","mp4","webp"];export{s as n,n as t};

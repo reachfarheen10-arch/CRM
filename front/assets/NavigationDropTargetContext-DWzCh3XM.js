@@ -1,0 +1,1 @@
+import{o as r}from"./rolldown-runtime-CfSZB2vO.js";import{t}from"./react-DlfctsU9.js";var e=r(t(),1),i=(0,e.createContext)({activeDropTargetId:null,setActiveDropTargetId:()=>{},forbiddenDropTargetId:null,setForbiddenDropTargetId:()=>{}});export{i as t};

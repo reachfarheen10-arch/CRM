@@ -1,0 +1,1 @@
+import{n as e,t}from"./SettingsPath-B4IrK00i.js";import{r as i}from"./dist-mxzO8mrt.js";import{t as n}from"./SettingsAppPreferencesPage-Cbv3ygWp.js";var m=()=>{const{i18n:r,_:s}=i();return{children:r._(n.label),href:e(t.AppPreferences)}};export{m as t};

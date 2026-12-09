@@ -1,0 +1,1 @@
+import{t as a}from"./isDefined-FM3yQ4TQ.js";var i=({items:n,containerId:o})=>{const r=e=>(e.parentId??null)===o,t=new Map;for(const e of n)a(e.parentId)&&!r(e)&&t.set(e.parentId,[...t.get(e.parentId)??[],e]);return{topLevelItems:n.filter(r),folderChildrenById:t}};export{i as t};

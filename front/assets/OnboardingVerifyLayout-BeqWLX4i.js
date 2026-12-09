@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BReZaPw_.js";import{t as r}from"./dist-a3bb9WNX.js";var s=e(),o=r("img")({name:"StyledLogo",class:"s1dgxfx1",propsAsIs:!1}),t=()=>(0,s.jsx)(o,{src:"/images/brand/expertspro-icon.svg",alt:""}),i=r("div")({name:"StyledContainer",class:"s8im0qi",propsAsIs:!1}),d=({children:a})=>(0,s.jsxs)(i,{children:[(0,s.jsx)(t,{}),a]});export{t as n,d as t};

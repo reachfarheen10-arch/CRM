@@ -1,0 +1,1 @@
+import{t as s}from"./dist-a3bb9WNX.js";var t=s("div")({name:"StyledRoot",class:"svacf0x",propsAsIs:!1}),e=s("div")({name:"StyledContent",class:"skq36ym",propsAsIs:!1}),a=s("div")({name:"StyledTitle",class:"s1ghb2zy",propsAsIs:!1}),l=s("div")({name:"StyledDescription",class:"sfzx8n1",propsAsIs:!1}),r={Root:t,Content:e,Title:a,Description:l};export{r as t};

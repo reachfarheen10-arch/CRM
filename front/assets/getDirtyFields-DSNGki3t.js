@@ -1,0 +1,1 @@
+import{t as c}from"./isDeeplyEqual-CIVAXVtL.js";var y=(t,r)=>{if(!r)return Object.fromEntries(Object.entries(t).filter(([,e])=>e!==void 0));const o={},i=new Set([...Object.keys(t),...Object.keys(r)]);for(const e of i){const s=t[e],n=r[e];c(s,n)||(o[e]=s)}return o};export{y as t};

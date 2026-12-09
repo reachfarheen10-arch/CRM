@@ -1,0 +1,1 @@
+import{t as r}from"./jsx-runtime-BReZaPw_.js";import{t as e}from"./dist-a3bb9WNX.js";import{t as s}from"./feedback-BQFSnMjh-yp-ZOp1e.js";import{t as i}from"./SkeletonLine-Sxy8muJm.js";var t=r(),o=e("div")({name:"StyledContainer",class:"s1gkd59h",propsAsIs:!1}),l=()=>(0,t.jsx)(o,{children:(0,t.jsx)(i,{width:120,height:s.m})});export{l as t};

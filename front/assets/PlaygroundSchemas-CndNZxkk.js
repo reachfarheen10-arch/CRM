@@ -1,0 +1,1 @@
+import{t as a}from"./isDefined-FM3yQ4TQ.js";import{i as r}from"./useAtomStateValue-C-r9D9dQ.js";var n=r({key:"playgroundApiKeyState",defaultValue:null}),p=(e,t=0)=>a(e)&&new Date(e.expiresAt).getTime()-Date.now()>t,A=(function(e){return e.METADATA="metadata",e.CORE="core",e})({});export{p as n,n as r,A as t};

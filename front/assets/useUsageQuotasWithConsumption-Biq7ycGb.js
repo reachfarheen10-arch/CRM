@@ -1,0 +1,1 @@
+import{Ua as a}from"./graphql-Bk6CDqrY.js";import{t as u}from"./useQuery-CZtEdkul.js";var e=()=>{const{data:o,loading:t,error:s}=u(a);return{usageQuotasWithConsumption:o?.usageQuotasWithConsumption??[],loading:t,error:s}};export{e as t};

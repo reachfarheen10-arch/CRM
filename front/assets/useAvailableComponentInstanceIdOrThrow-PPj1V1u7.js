@@ -1,0 +1,1 @@
+import{t as e}from"./build-r_V6AMlN.js";import{t as i}from"./do-not-translate-DGdWRfxh.js";import{t as a}from"./useComponentInstanceStateContext-BzOyTRjf.js";var o=e(),p=(r,t)=>{const n=a(r)?.instanceId;if((0,o.isNonEmptyString)(t))return t;if((0,o.isNonEmptyString)(n))return n;throw new Error(i("Instance id is not provided and cannot be found in context."))};export{p as t};

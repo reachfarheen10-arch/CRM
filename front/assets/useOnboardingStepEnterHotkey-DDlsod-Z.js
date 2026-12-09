@@ -1,0 +1,1 @@
+import{i as n}from"./react-hotkeys-hook.esm-BMAXf2zd.js";import{t as o}from"./useHotkeysOnFocusedElement-DoQKaZaa.js";var a=n(),m=({focusId:t,onEnter:e})=>o({keys:a.Key.Enter,callback:r=>{r.target instanceof HTMLButtonElement||e()},focusId:t,dependencies:[e],options:{preventDefault:!1}});export{m as t};

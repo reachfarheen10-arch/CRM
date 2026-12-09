@@ -1,0 +1,1 @@
+import{n as l}from"./getAiModelTierLabel-D4AApr8y.js";var d="@",a=e=>{let r=e.lastIndexOf(d);if(r===-1)return{modelId:e};let t=e.slice(r+1);return l(t)?{modelId:e.slice(0,r),effort:t}:{modelId:e}};export{a as t};

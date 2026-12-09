@@ -1,0 +1,1 @@
+import{o as a}from"./rolldown-runtime-CfSZB2vO.js";import{T as o}from"./schemas-ByXsgAQb.js";import{t as e}from"./lodash.camelcase-Cboyv66I.js";import{t as m}from"./dist-DWL0ern5.js";var t=a(e(),1),f=o().refine(r=>(0,t.default)(r)===r,{error:()=>m._({id:"6j6PzK"})});export{f as t};

@@ -1,0 +1,1 @@
+import{n as S}from"./contextStoreCurrentObjectMetadataItemIdComponentState-CQwzro6t.js";var l=S({key:"contextStoreRecordIdsInSelectionOrderComponentState",fieldName:"recordIdsInSelectionOrder"}),a=({previousRecordIdsInSelectionOrder:r,selectedRecordIds:t})=>{const n=new Set(t),o=r.filter(e=>n.has(e)),d=new Set(o),c=t.filter(e=>!d.has(e));return[...o,...c]};export{l as n,a as t};

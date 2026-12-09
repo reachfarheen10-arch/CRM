@@ -1,0 +1,1 @@
+import{n as t}from"./useComponentInstanceStateContext-BzOyTRjf.js";import{n as o}from"./pageLayoutEditingWidgetIdComponentState-DLTmmkR7.js";var a=t({key:"isDashboardInEditModeComponentState",defaultValue:!1,componentInstanceContext:o});export{a as t};

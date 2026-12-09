@@ -1,0 +1,1 @@
+import{Or as n}from"./graphql-Bk6CDqrY.js";import{t as s}from"./useQuery-CZtEdkul.js";var c=[],f=({skip:e=!1,isRefreshedOnMount:o=!1}={})=>{const{data:r,loading:t,error:a}=s(n,{fetchPolicy:o?"cache-and-network":"cache-first",skip:e});return{toolIndex:r?.getToolIndex??c,loading:t,error:a}};export{f as t};

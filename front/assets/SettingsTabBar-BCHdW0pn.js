@@ -1,0 +1,1 @@
+import{t as i}from"./jsx-runtime-BReZaPw_.js";import{t as s}from"./TabList-DF9KHLqa.js";var m=i(),n=({"aria-label":r,behaveAsLinks:a,tabs:t,componentInstanceId:e})=>(0,m.jsx)(s,{"aria-label":r,behaveAsLinks:a,tabs:t,componentInstanceId:e,centerTabs:!0});export{n as t};
