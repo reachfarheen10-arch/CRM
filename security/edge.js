@@ -6,8 +6,14 @@
 'use strict';
 
 const http = require('http');
+const crypto = require('crypto');
 
-const PUBLIC_ENQUIRY_WORKFLOW = process.env.EDGE_PUBLIC_WEBHOOK_ID || '2828903f-4403-4098-a748-81ac53627eb9';
+// The public website form's webhook id comes from the environment only (never the repo).
+// If it is not set, every webhook gets the strict public-form limits.
+const PUBLIC_ENQUIRY_WORKFLOW = String(process.env.EDGE_PUBLIC_WEBHOOK_ID || '').toLowerCase();
+// Address prefixes of the hosting provider's own proxies, stripped from X-Forwarded-For.
+const TRUSTED_PROXY_PREFIXES = String(process.env.EDGE_TRUSTED_PROXY_PREFIXES || '152.233.,10.,100.64.,127.,::1,fd')
+  .split(',').map((x) => x.trim()).filter(Boolean);
 const MAX_WEBHOOK_BYTES = 32 * 1024;
 
 const SECURITY_HEADERS = {
@@ -36,12 +42,61 @@ setInterval(() => {
   for (const [key, w] of windows) if (now - w.start > 3600000) windows.delete(key);
 }, 600000).unref();
 
+// The visitor's address is the right-most X-Forwarded-For entry that is not one of the
+// provider's proxies. Entries further left are supplied by the client and can be forged.
 function clientIp(req) {
-  const real = req.headers['x-real-ip'];
-  if (real) return String(real).trim();
-  const fwd = req.headers['x-forwarded-for'];
-  if (fwd) return String(fwd).split(',')[0].trim();
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean);
+  for (let i = fwd.length - 1; i >= 0; i -= 1) {
+    if (!TRUSTED_PROXY_PREFIXES.some((prefix) => fwd[i].startsWith(prefix))) return fwd[i];
+  }
+  if (fwd.length) return fwd[0];
   return req.socket && req.socket.remoteAddress ? req.socket.remoteAddress : 'unknown';
+}
+
+// Canonical form of the path, so /WEBHOOKS/, //webhooks/ or %2F tricks match the same rules.
+function normalisePath(url) {
+  let path = String(url || '/').split('?')[0].split('#')[0];
+  for (let i = 0; i < 3; i += 1) {
+    try { const decoded = decodeURIComponent(path); if (decoded === path) break; path = decoded; } catch (e) { break; }
+  }
+  path = path.replace(/\\/g, '/').replace(/\/{2,}/g, '/').toLowerCase();
+  if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+  return path.startsWith('/') ? path : '/' + path;
+}
+
+// A bearer token with the shape of a JWT. The application itself rejects forged ones.
+const BEARER_JWT = /^Bearer\s+([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/;
+function bearerToken(req) {
+  const match = BEARER_JWT.exec(String(req.headers.authorization || '').trim());
+  return match ? match : null;
+}
+
+// Full check (signature and expiry) for the few places where the guard itself decides,
+// using the same key derivation as the application: sha256(APP_SECRET + workspaceId + type).
+function b64json(part) {
+  try { return JSON.parse(Buffer.from(part, 'base64url').toString('utf8')); } catch (e) { return null; }
+}
+function validToken(req) {
+  const match = bearerToken(req);
+  if (!match) return false;
+  const secret = process.env.APP_SECRET;
+  const header = b64json(match[1]);
+  const payload = b64json(match[2]);
+  if (!header || !payload) return false;
+  if (typeof payload.exp === 'number' && payload.exp * 1000 < Date.now()) return false;
+  // Without the signing secret in this process, or for asymmetric keys, fall back to the shape
+  // check; the application still refuses forged tokens and only returns its generic spec to them.
+  if (!secret || header.alg !== 'HS256') return true;
+  const body = payload.workspaceId || payload.userId;
+  if (!body || !payload.type) return false;
+  const signed = Buffer.from(match[1] + '.' + match[2]);
+  const given = Buffer.from(match[3], 'base64url');
+  const types = payload.type === 'API_KEY' ? ['API_KEY', 'ACCESS'] : [payload.type];
+  return types.some((type) => {
+    const key = crypto.createHash('sha256').update(secret + body + type).digest('hex');
+    const expected = crypto.createHmac('sha256', key).update(signed).digest();
+    return expected.length === given.length && crypto.timingSafeEqual(expected, given);
+  });
 }
 
 function refuse(res, status, message, retryAfter) {
@@ -102,17 +157,20 @@ function helperEndpoint(req, res, path, ip) {
     });
     return true;
   }
+  if (path === '/__edge/whoami' && req.method === 'GET') {
+    sendJson(res, 200, { ip });
+    return true;
+  }
   refuse(res, 404, 'Not found');
   return true;
 }
 
 // Returns true when the request was answered here and must not reach the app.
 function guard(req, res) {
-  const url = req.url || '/';
-  const path = url.split('?')[0];
-  const method = req.method || 'GET';
+  const path = normalisePath(req.url);
+  const method = String(req.method || 'GET').toUpperCase();
   const ip = clientIp(req);
-  const authed = Boolean(req.headers.authorization);
+  const authed = Boolean(bearerToken(req));
 
   if (path.startsWith('/__edge/')) return helperEndpoint(req, res, path, ip);
 
@@ -123,19 +181,24 @@ function guard(req, res) {
   }
 
   // API specs are for signed-in integrators only.
-  if (path.startsWith('/open-api') && !authed) {
+  if (path.startsWith('/open-api') && !validToken(req)) {
     refuse(res, 404, 'Not found');
     return true;
   }
 
   if (path.startsWith('/webhooks/') && method !== 'OPTIONS') {
+    // Webhooks are triggered by POST only, so a link that is crawled or prefetched does nothing.
+    if (method !== 'POST') {
+      refuse(res, 405, 'Method not allowed');
+      return true;
+    }
     const length = Number(req.headers['content-length'] || 0);
     if (length > MAX_WEBHOOK_BYTES) {
       refuse(res, 413, 'Payload too large');
       return true;
     }
-    if (path.includes(PUBLIC_ENQUIRY_WORKFLOW)) {
-      console.log('[edge-guard] public enquiry from ' + ip + ' (x-real-ip=' + (req.headers['x-real-ip'] || '-') + ', xff=' + (req.headers['x-forwarded-for'] || '-') + ')');
+    if (!PUBLIC_ENQUIRY_WORKFLOW || path.includes(PUBLIC_ENQUIRY_WORKFLOW)) {
+      console.log('[edge-guard] public webhook from ' + ip);
       // Per address, and per address block (/24 or /48) to catch rotating addresses.
       const block = ip.includes(':') ? ip.split(':').slice(0, 3).join(':') : ip.split('.').slice(0, 3).join('.');
       if (overLimit('pub-min:' + ip, 5, 60000) || overLimit('pub-hour:' + ip, 20, 3600000) ||
