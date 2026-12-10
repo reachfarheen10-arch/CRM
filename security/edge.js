@@ -7,6 +7,7 @@
 
 const http = require('http');
 const crypto = require('crypto');
+const group = require('./group.js');
 
 // The public website form's webhook id comes from the environment only (never the repo).
 // If it is not set, every webhook gets the strict public-form limits.
@@ -15,6 +16,15 @@ const PUBLIC_ENQUIRY_WORKFLOW = String(process.env.EDGE_PUBLIC_WEBHOOK_ID || '')
 const TRUSTED_PROXY_PREFIXES = String(process.env.EDGE_TRUSTED_PROXY_PREFIXES || '152.233.,10.,100.64.,127.,::1,fd')
   .split(',').map((x) => x.trim()).filter(Boolean);
 const MAX_WEBHOOK_BYTES = 32 * 1024;
+
+// Brand routing: an intake webhook (the address the websites post to) can hand each submission
+// to the brand's own workspace, by the submission's "brand" field. JSON in EDGE_BRAND_ROUTES:
+// { "<intake workflow id>": { "SIGNSLEEK": "/webhooks/workflows/<workspace id>/<workflow id>", ... } }
+// A brand with no route stays on the intake workflow itself.
+let BRAND_ROUTES = {};
+try { BRAND_ROUTES = JSON.parse(process.env.EDGE_BRAND_ROUTES || '{}'); } catch (e) { console.error('[edge-guard] EDGE_BRAND_ROUTES is not valid JSON'); }
+BRAND_ROUTES = Object.fromEntries(Object.entries(BRAND_ROUTES).map(([k, v]) => [k.toLowerCase(), v]));
+const ROUTED_MARK = crypto.randomBytes(16).toString('hex');
 
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
@@ -166,14 +176,49 @@ function helperEndpoint(req, res, path, ip) {
   return true;
 }
 
+// Reads the submission, picks the brand's webhook, and replays it to this same server on loopback.
+function routeByBrand(req, res, routes, originalPath) {
+  const chunks = []; let size = 0; let aborted = false;
+  req.on('data', (c) => { size += c.length; if (size > MAX_WEBHOOK_BYTES) { aborted = true; req.destroy(); } else chunks.push(c); });
+  req.on('end', () => {
+    if (aborted) return refuse(res, 413, 'Payload too large');
+    const body = Buffer.concat(chunks);
+    let brand = '';
+    try { brand = String(JSON.parse(body.toString('utf8') || '{}').brand || '').toUpperCase().replace(/[^A-Z0-9_]/g, ''); } catch (e) { brand = ''; }
+    const target = (brand && routes[brand]) || originalPath;
+    const headers = { 'content-type': req.headers['content-type'] || 'application/json', 'content-length': body.length,
+      'x-edge-routed': ROUTED_MARK, 'x-forwarded-for': req.headers['x-forwarded-for'] || '', host: req.headers.host || 'localhost' };
+    const port = Number(process.env.NODE_PORT || process.env.PORT || 3000);
+    const upstream = http.request({ host: '127.0.0.1', port, method: 'POST', path: target, headers }, (up) => {
+      const out = { ...SECURITY_HEADERS };
+      if (up.headers['content-type']) out['Content-Type'] = up.headers['content-type'];
+      res.writeHead(up.statusCode || 502, out);
+      up.pipe(res);
+    });
+    upstream.on('error', () => refuse(res, 502, 'Could not deliver the submission, please try again'));
+    upstream.end(body);
+    if (target !== originalPath) console.log('[edge-guard] routed submission for brand ' + brand);
+  });
+  req.on('error', () => {});
+  return true;
+}
+
 // Returns true when the request was answered here and must not reach the app.
 function guard(req, res) {
   const path = normalisePath(req.url);
   const method = String(req.method || 'GET').toUpperCase();
   const ip = clientIp(req);
   const authed = Boolean(bearerToken(req));
+  const remote = req.socket && req.socket.remoteAddress;
+  if (req.headers['x-edge-routed'] === ROUTED_MARK && (remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1')) return false;
 
   if (path.startsWith('/__edge/')) return helperEndpoint(req, res, path, ip);
+
+  if (path === '/group' && method === 'GET') {
+    if (overLimit('group:' + ip, 60, 600000)) { refuse(res, 429, 'Too many requests', 60); return true; }
+    group.handle(req, res, SECURITY_HEADERS);
+    return true;
+  }
 
   if (path === '/robots.txt') {
     res.writeHead(200, { 'Content-Type': 'text/plain', ...SECURITY_HEADERS });
@@ -216,6 +261,8 @@ function guard(req, res) {
       refuse(res, 429, 'Too many requests', 60);
       return true;
     }
+    const intakeId = path.split('/').pop();
+    if (BRAND_ROUTES[intakeId]) return routeByBrand(req, res, BRAND_ROUTES[intakeId], (req.url || '').split('?')[0]);
   }
 
   // Sign-in, password reset and other anonymous API calls: slow down guessing.
