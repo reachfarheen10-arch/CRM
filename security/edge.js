@@ -65,6 +65,7 @@ function normalisePath(url) {
 }
 
 // A bearer token with the shape of a JWT. The application itself rejects forged ones.
+const SESSION_COOKIE = /(?:^|;\s*)(?:__Host-)?twenty-session=[^;\s]{16,}/;
 const BEARER_JWT = /^Bearer\s+([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/;
 function bearerToken(req) {
   const match = BEARER_JWT.exec(String(req.headers.authorization || '').trim());
@@ -218,8 +219,13 @@ function guard(req, res) {
   }
 
   // Sign-in, password reset and other anonymous API calls: slow down guessing.
+  // The browser app authenticates with a session cookie, so it gets a generous separate allowance.
   if (method === 'POST' && !authed && (path === '/metadata' || path === '/graphql')) {
-    if (overLimit('anon-api:' + ip, 120, 600000)) {
+    const hasSession = SESSION_COOKIE.test(String(req.headers.cookie || ''));
+    const limited = hasSession
+      ? overLimit('session-api:' + ip, 6000, 600000)
+      : overLimit('anon-api:' + ip, 120, 600000);
+    if (limited) {
       refuse(res, 429, 'Too many attempts, please wait a few minutes', 300);
       return true;
     }
